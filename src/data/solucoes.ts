@@ -24,7 +24,7 @@ export const solucoes: Solucao[] = [
     label: "Clínicas",
     titulo: "Assistente para clínicas",
     desc: "Responde pacientes 24h, agenda, confirma consultas e reduz faltas, sem sobrecarregar a recepção.",
-    para: "Clínicas e consultórios",
+    para: "Clínicas médicas, odonto, estética, fisio e psicologia",
     icon: "fa-solid fa-stethoscope",
   },
   {

@@ -21,7 +21,7 @@ const dores = [
 ];
 
 const funcoes = [
-  { icon: "fa-solid fa-comments", t: "Responde 24h", d: "Convênios, valores, horários, endereço e preparo de consultas e exames, com as informações aprovadas pela clínica." },
+  { icon: "fa-solid fa-comments", t: "Responde 24h", d: "Convênios, valores, horários, endereço e preparo de consultas, exames e procedimentos, com as informações aprovadas pela clínica." },
   { icon: "fa-solid fa-calendar-check", t: "Agenda conversando", d: "Mostra os horários livres, marca e remarca. O paciente não precisa ligar nem esperar." },
   { icon: "fa-solid fa-bell", t: "Confirma e lembra", d: "Envia o lembrete no dia anterior e pede confirmação. Se o paciente não puder, oferece outro horário." },
   { icon: "fa-solid fa-user-nurse", t: "Passa para a equipe", d: "Pergunta clínica, reclamação ou caso fora do padrão vai direto para a recepção, com o histórico da conversa." },
@@ -55,7 +55,10 @@ const passos = [
   { t: "Acompanhamento", d: "Monitoro as conversas reais, ajusto as respostas e envio o relatório." },
 ];
 
+const nichos = ["Clínicas médicas", "Odontologia", "Estética avançada", "Fisioterapia", "Psicologia"];
+
 const faq = [
+  { q: "Serve para que tipo de clínica?", a: "Clínicas e consultórios médicos, odontológicos, de estética, fisioterapia e psicologia. O assistente é configurado com o vocabulário e as regras de cada um: consulta, sessão, avaliação ou procedimento; convênio ou particular; pacote de sessões; retorno." },
   { q: "Quanto custa?", a: "Os planos começam em R$ 2.900 de implantação e R$ 490 por mês, que incluem hospedagem, a IA, monitoramento e suporte. O valor exato vem na proposta, conforme o plano e as integrações." },
   { q: "Meu sistema já manda lembrete. Ainda faz sentido?", a: "Sim. Mantemos o lembrete do seu sistema, e o assistente cuida do resto: responde dúvidas a qualquer hora e marca consultas conversando, sem o paciente precisar ligar. O plano Essencial resolve isso." },
   { q: "Paciente não gosta de falar com robô.", a: "Ele não fica preso no robô. O assistente resolve na hora o que é simples e passa para a recepção quando precisa. Fora do horário, a alternativa hoje é o paciente ficar sem resposta." },
@@ -67,21 +70,21 @@ const faq = [
 ---
 
 <LandingLayout
-  title="Assistente de IA no WhatsApp para Clínicas em Campo Grande/MS | Alexandre Campos"
-  description="Assistente de IA para clínicas e consultórios: responde pacientes 24h, agenda, confirma consultas e reduz faltas no WhatsApp e no Telegram. Campo Grande/MS."
+  title="Assistente de IA no WhatsApp para Clínicas e Consultórios em Campo Grande/MS | Alexandre Campos"
+  description="Assistente de IA para clínicas médicas, odontológicas, de estética, fisioterapia e psicologia: responde pacientes 24h, agenda, confirma consultas e reduz faltas no WhatsApp e no Telegram. Campo Grande/MS."
   ctaMensagem={ctaMsg}
 >
   <section class="lp-hero bg-grid">
     <div class="blob-1" style="top:-200px;left:-250px;"></div>
     <div class="blob-2" style="top:60px;right:-200px;"></div>
     <div class="lp-wrap lp-hero-inner">
-      <p class="lp-kicker animate-fade-in animate-delay-1">Assistente de IA para clínicas · Campo Grande/MS</p>
+      <p class="lp-kicker animate-fade-in animate-delay-1">Assistente de IA para clínicas e consultórios · Campo Grande/MS</p>
       <h1 class="lp-h1 animate-fade-in animate-delay-2">
         Sua clínica atendendo e agendando no WhatsApp <span class="text-gradient">24 horas por dia</span>.
       </h1>
       <p class="lp-sub animate-fade-in animate-delay-3">
         Um assistente de inteligência artificial que responde pacientes, marca consultas e confirma no dia anterior,
-        sem sobrecarregar a recepção.
+        sem sobrecarregar a recepção. Para clínicas médicas, odontológicas, de estética, fisioterapia e psicologia.
       </p>
       <div class="lp-ctas animate-fade-in animate-delay-4">
         <a href={whatsappUrl(ctaMsg)} target="_blank" rel="noopener" class="lp-btn">
@@ -92,6 +95,9 @@ const faq = [
       <ul class="lp-trust animate-fade-in animate-delay-4">
         {trust.map(t => <li><i class={t.icon}></i>{t.text}</li>)}
       </ul>
+      <div class="lp-chips animate-fade-in animate-delay-4">
+        {nichos.map(n => <span>{n}</span>)}
+      </div>
     </div>
   </section>
 
