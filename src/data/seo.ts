@@ -45,7 +45,7 @@ export const person = {
     "PostgreSQL e pgvector",
   ],
   hasCredential: [
-    { "@type": "EducationalOccupationalCredential", name: "Pós-graduação em Engenharia de Software em IA Aplicada (em andamento)", credentialCategory: "Pós-graduação lato sensu" },
+    // A pós em IA entra aqui quando for concluída: hasCredential declara título obtido.
     { "@type": "EducationalOccupationalCredential", name: "MBA em Gestão de Negócios de Tecnologia da Informação", credentialCategory: "MBA" },
   ],
   sameAs: [

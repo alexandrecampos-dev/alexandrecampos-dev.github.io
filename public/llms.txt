@@ -6,9 +6,9 @@ Contato: WhatsApp +55 67 98144-1716 · alexandrerocampos@gmail.com · https://al
 
 ## Formação
 
-- Pós-graduação em Engenharia de Software em IA Aplicada (em andamento).
-- MBA em Gestão de Negócios de Tecnologia da Informação.
 - C# e .NET desde 2012.
+- MBA em Gestão de Negócios de Tecnologia da Informação (concluído).
+- Pós-graduação em Engenharia de Software em IA Aplicada (em andamento).
 
 ## Serviços
 
@@ -25,6 +25,10 @@ Contato: WhatsApp +55 67 98144-1716 · alexandrerocampos@gmail.com · https://al
 
 - [dotnet-rag-documents](https://github.com/alexandrecampos-dev/dotnet-rag-documents): pipeline RAG em .NET com pgvector e respostas com fonte citada.
 - [dotnet-mcp-library](https://github.com/alexandrecampos-dev/dotnet-mcp-library): servidor MCP em .NET expondo um domínio como ferramentas tipadas.
+
+## Produto próprio
+
+- [Assistente de IA para clínicas](https://alexandrecamposia.com.br/clinicas/): agente com ferramentas em .NET 10, 191 testes automatizados e guardrails em 4 camadas, rodando 24 horas como demonstração. Repositório privado, código mostrado em call.
 
 ## Perfis
 
