@@ -1,9 +1,10 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { estaPublicado } from "../data/artigos";
 
 // Feed dos artigos publicados (rascunhos ficam de fora), em /rss.xml.
 export async function GET(context) {
-  const artigos = (await getCollection("artigos", a => !a.data.rascunho))
+  const artigos = (await getCollection("artigos", estaPublicado))
     .sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime());
   return rss({
     title: "Alexandre Campos · IA em produção",

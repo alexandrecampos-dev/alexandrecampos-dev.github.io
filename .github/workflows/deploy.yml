@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Toda terça às 9h (Brasília): publica os artigos cuja data chegou (ver src/data/artigos.ts).
+  schedule:
+    - cron: "0 12 * * 2"
 
 permissions:
   contents: read

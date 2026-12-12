@@ -1,12 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import { estaPublicado } from "../../data/artigos";
 import Layout from "../../layouts/Layout.astro";
 import SiteNav from "../../components/SiteNav.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { SITE } from "../../data/seo";
 import "../../styles/landing.css";
 
-const artigos = (await getCollection("artigos", a => !a.data.rascunho))
+const artigos = (await getCollection("artigos", estaPublicado))
   .sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime());
 const data = (d: Date) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
 

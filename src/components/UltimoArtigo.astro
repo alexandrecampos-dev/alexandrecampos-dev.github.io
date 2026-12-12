@@ -1,8 +1,9 @@
 ---
 import { getCollection } from "astro:content";
+import { estaPublicado } from "../data/artigos";
 
 // Os três artigos publicados mais recentes, como prova de que o assunto é estudado e escrito, não só vendido.
-const recentes = (await getCollection("artigos", a => !a.data.rascunho))
+const recentes = (await getCollection("artigos", estaPublicado))
   .sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime())
   .slice(0, 3);
 ---

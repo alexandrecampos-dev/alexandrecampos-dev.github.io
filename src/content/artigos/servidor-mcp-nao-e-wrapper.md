@@ -1,9 +1,8 @@
 ---
 titulo: "Servidor MCP não é wrapper da sua API: 4 decisões de projeto"
 resumo: "MCP virou padrão, e o erro agora é gerar uma ferramenta por endpoint. As quatro decisões que separam um servidor MCP bom de um que só gasta token: intenção, descrição, autorização e resposta enxuta."
-publicado: 2026-12-12
+publicado: 2027-01-05
 tags: ["MCP", "Agentes de IA", ".NET", "Arquitetura"]
-rascunho: true
 ---
 
 MCP já virou padrão. O erro agora é outro: transformar cada endpoint da sua API numa ferramenta.

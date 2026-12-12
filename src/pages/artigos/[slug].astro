@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { estaPublicado } from "../../data/artigos";
 import Layout from "../../layouts/Layout.astro";
 import SiteNav from "../../components/SiteNav.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -8,7 +9,7 @@ import { whatsappUrl } from "../../data/contact";
 import "../../styles/landing.css";
 
 export async function getStaticPaths() {
-  const artigos = await getCollection("artigos", a => !a.data.rascunho);
+  const artigos = await getCollection("artigos", estaPublicado);
   return artigos.map(artigo => ({ params: { slug: artigo.id }, props: { artigo } }));
 }
 
