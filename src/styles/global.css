@@ -220,12 +220,13 @@
 }
 
 /* ── Scroll fade-up ─────────────────────────── */
-.fade-up {
+/* Só esconde quando o JavaScript rodou (classe "js" no <html>); sem JS, o conteúdo aparece direto. */
+html.js .fade-up {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity .65s ease, transform .65s ease;
 }
-.fade-up.visible {
+html.js .fade-up.visible {
   opacity: 1;
   transform: none;
 }
@@ -245,3 +246,7 @@
 .animate-delay-2 { animation-delay: .25s; opacity: 0; }
 .animate-delay-3 { animation-delay: .4s;  opacity: 0; }
 .animate-delay-4 { animation-delay: .55s; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .fade-up { opacity: 1; transform: none; transition: none; }
+}

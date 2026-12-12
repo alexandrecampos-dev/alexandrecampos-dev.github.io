@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Talks from "../components/Talks.astro";
+---
+
+<Layout
+  title="Palestras e workshops sobre IA para empresas e times de tecnologia | Alexandre Campos"
+  description="Palestras, workshops e treinamentos in company sobre IA na prática: uso seguro com os dados da empresa, RAG, agentes e MCP. Campo Grande/MS e remoto."
+  canonical="https://alexandrecamposia.com.br/palestras/"
+>
+  <SiteNav />
+  <main style="padding-top: 3.5rem;">
+    <Talks />
+  </main>
+  <SiteFooter />
+</Layout>

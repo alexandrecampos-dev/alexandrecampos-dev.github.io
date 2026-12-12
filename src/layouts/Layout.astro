@@ -26,6 +26,8 @@ const pageUrl = canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.sit
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <!-- Marca que o JS rodou: sem ele, as seções com animação ficam visíveis (ver .fade-up em global.css). -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />

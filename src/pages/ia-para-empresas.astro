@@ -19,7 +19,7 @@ const pains = [
   { q: "O WhatsApp não para e a equipe não dá conta?", a: "Um assistente atende na hora, agenda e responde o que é repetitivo. Sua equipe fica com o que precisa de gente." },
   { q: "A informação está perdida em PDFs e planilhas?", a: "Pergunte em português e receba a resposta com o trecho do documento de onde ela saiu." },
   { q: "Tarefas manuais tomam horas toda semana?", a: "Relatórios, cadastros, pós-venda e conferências viram rotinas automáticas, integradas aos sistemas que você já usa." },
-  { q: "Quer usar IA, mas não sabe por onde começar?", a: "O diagnóstico mostra onde a IA dá retorno no seu negócio, e onde não vale a pena." },
+  { q: "Quer usar IA, mas não sabe por onde começar?", a: "O mapa de oportunidades mostra onde a IA dá retorno no seu negócio, e onde não vale a pena." },
 ];
 
 const segments = [
@@ -38,7 +38,7 @@ const steps = [
 ];
 
 const faq = [
-  { q: "Quanto custa?", a: "Depende do escopo. Depois da conversa, você recebe uma proposta com preço fechado. Projetos começam pequenos, focados no uso de maior retorno, e crescem conforme o resultado." },
+  { q: "Quanto custa?", a: "Depende do escopo, mas para ter uma referência: um assistente de atendimento no WhatsApp, como o de clínicas, começa em R$ 2.900 de implantação e R$ 490 por mês. Depois da conversa de 30 minutos, você recebe uma proposta com preço fechado. Projetos começam pequenos, focados no uso de maior retorno, e crescem conforme o resultado." },
   { q: "Funciona no WhatsApp e no Telegram?", a: "Sim. O mesmo assistente atende nos dois canais. No WhatsApp, uso a API oficial da Meta, sem risco de bloqueio do número." },
   { q: "Preciso trocar o sistema que uso hoje?", a: "Não. A IA se integra ao que você já tem (WhatsApp, ERP, CRM, planilhas, pastas de documentos) sempre que o sistema permite integração." },
   { q: "E a segurança dos dados (LGPD)?", a: "O assistente só acessa o que você autorizar, e as respostas sobre documentos mostram a fonte. A arquitetura é definida com você, incluindo onde os dados ficam e quem tem acesso." },
@@ -59,8 +59,8 @@ const faq = [
       <div class="lp-wrap lp-hero-inner">
         <p class="lp-kicker animate-fade-in animate-delay-1">IA para empresas · Campo Grande/MS</p>
         <h1 class="lp-h1 animate-fade-in animate-delay-2">
-          Sua empresa atendendo mais rápido e trabalhando menos no manual, com
-          <span class="text-gradient">inteligência artificial</span>.
+          Um assistente de IA que atende seus clientes no WhatsApp e
+          <span class="text-gradient">tira o trabalho repetitivo da equipe</span>.
         </h1>
         <p class="lp-sub animate-fade-in animate-delay-3">
           Assistentes no WhatsApp e no Telegram, busca inteligente nos seus documentos e automação de processos, feitos sob medida
@@ -116,6 +116,16 @@ const faq = [
               </a>
             </div>
           ))}
+        </div>
+        <div class="lp-preco fade-up">
+          <p>
+            Para ter uma referência: um assistente de atendimento no WhatsApp começa em <strong>R$ 2.900</strong> de
+            implantação + <strong>R$ 490/mês</strong>.
+            <small>Depois da conversa de 30 minutos, você recebe uma proposta com preço fechado.</small>
+          </p>
+          <a href={whatsappUrl(ctaMsg)} target="_blank" rel="noopener" class="lp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Agendar a conversa
+          </a>
         </div>
       </div>
     </section>
@@ -173,7 +183,7 @@ const faq = [
       ctaMensagem="Olá, Alexandre! Quero ver a demonstração do assistente de IA."
     />
 
-    <QuemFaz texto="Programo desde 2012, com .NET, Angular, Python e cloud, e hoje trabalho com IA generativa em produção: agentes, RAG (IA sobre documentos), MCP e integração de LLMs a sistemas empresariais. Também atuo como consultor em gestão ágil. Por isso, começo pelo problema do negócio, e não pela tecnologia." />
+    <QuemFaz texto="Programo desde 2012, com .NET, Angular, Python e cloud, e hoje trabalho com IA generativa em produção: agentes, RAG (IA sobre documentos), MCP e integração de LLMs a sistemas empresariais. Tenho pós-graduação em andamento em Engenharia de Software em IA Aplicada e MBA em gestão de TI, e já atuei como consultor em gestão ágil. Por isso, começo pelo problema do negócio, e não pela tecnologia." />
 
     <!-- FAQ -->
     <section class="lp-section">

@@ -26,7 +26,7 @@ export const services: Service[] = [
   },
   {
     icon: "fa-solid fa-compass",
-    title: "Diagnóstico de IA",
+    title: "Mapa de oportunidades de IA",
     desc: "Em 2 a 4 horas, mapeio onde a IA gera retorno no seu negócio e entrego um plano com prioridades e custos.",
     for: "Quem quer usar IA e não sabe por onde começar",
   },

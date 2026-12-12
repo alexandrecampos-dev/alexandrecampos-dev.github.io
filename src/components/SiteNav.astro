@@ -10,14 +10,20 @@ interface Props {
 const { ctaMensagem } = Astro.props;
 const atual = Astro.url.pathname;
 const naHome = atual === "/";
-const solucaoAtual = solucoes.some(s => s.href === atual);
 
 // Na home os links são âncoras locais; nas outras páginas apontam para a home.
 const secao = (id: string) => (naHome ? `#${id}` : `/#${id}`);
+// Menu de cima: as soluções (engenharia de IA primeiro), artigos e sobre. Projetos, palestras e contato no menu
+// mobile e no rodapé.
 const links = [
   { href: "/artigos/", label: "Artigos" },
-  { href: secao("projetos"), label: "Projetos" },
-  { href: secao("palestras"), label: "Palestras" },
+  { href: secao("sobre"), label: "Sobre" },
+];
+const linksMobile = [
+  { href: "/artigos/", label: "Artigos" },
+  { href: secao("sobre"), label: "Sobre" },
+  { href: secao("projetos"), label: "Código aberto" },
+  { href: "/palestras/", label: "Palestras" },
   { href: secao("contato"), label: "Contato" },
 ];
 ---
@@ -29,21 +35,9 @@ const links = [
     </a>
 
     <nav class="site-links" aria-label="Principal">
-      <div class:list={["site-menu", { ativo: solucaoAtual }]}>
-        <button type="button" class="site-link site-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-solucoes">
-          Soluções <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <ul id="menu-solucoes" class="site-dropdown">
-          {solucoes.map(s => (
-            <li>
-              <a href={s.href} class:list={{ ativo: s.href === atual }} aria-current={s.href === atual ? "page" : undefined}>
-                <i class={s.icon} aria-hidden="true"></i>
-                <span>{s.label}<small>{s.para}</small></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {solucoes.map(sol => (
+        <a href={sol.href} class:list={["site-link", { ativo: sol.href === atual }]} aria-current={sol.href === atual ? "page" : undefined}>{sol.label}</a>
+      ))}
       {links.map(l => <a href={l.href} class="site-link">{l.label}</a>)}
     </nav>
 
@@ -66,7 +60,7 @@ const links = [
     ))}
     <p class="site-mobile-titulo">Portfólio</p>
     <a href="/" class="site-mobile-link"><i class="fa-solid fa-house" aria-hidden="true"></i> Início</a>
-    {links.map(l => <a href={l.href} class="site-mobile-link">{l.label}</a>)}
+    {linksMobile.map(l => <a href={l.href} class="site-mobile-link">{l.label}</a>)}
     <a href="https://github.com/alexandrecampos-dev" target="_blank" rel="noopener" class="site-mobile-link">
       <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
     </a>
@@ -74,7 +68,7 @@ const links = [
 </header>
 
 <script>
-  // Menu mobile e dropdown por toque: sem framework, só alterna atributos.
+  // Menu mobile: sem framework, só alterna atributos.
   document.querySelectorAll<HTMLElement>("[data-site-nav]").forEach(nav => {
     const burger = nav.querySelector<HTMLButtonElement>("[data-burger]")!;
     const mobile = nav.querySelector<HTMLElement>("#menu-mobile")!;
@@ -95,16 +89,6 @@ const links = [
     mobile.addEventListener("click", e => { if ((e.target as HTMLElement).closest("a")) fechar(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
 
-    const btn = nav.querySelector<HTMLButtonElement>(".site-menu-btn")!;
-    const menu = btn.parentElement!;
-    btn.addEventListener("click", () => {
-      const aberto = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!aberto));
-      menu.classList.toggle("toque", !aberto);
-    });
-    document.addEventListener("click", e => {
-      if (!menu.contains(e.target as Node)) { btn.setAttribute("aria-expanded", "false"); menu.classList.remove("toque"); }
-    });
   });
 </script>
 
@@ -132,28 +116,7 @@ const links = [
     color: #8f8fbc; text-decoration: none; background: none; border: 0; cursor: pointer; padding: 0;
     display: inline-flex; align-items: center; gap: .4rem; transition: color .2s;
   }
-  .site-link:hover, .site-menu.ativo > .site-link { color: #e2e8f0; }
-  .site-menu-btn i { font-size: .6rem; transition: transform .2s; }
-
-  /* Dropdown: abre no hover/foco (desktop) ou por toque (classe .toque) */
-  .site-menu { position: relative; padding: 1rem 0; margin: -1rem 0; }
-  .site-dropdown {
-    position: absolute; top: 100%; left: -1rem; min-width: 19rem; list-style: none; margin: 0; padding: .5rem;
-    background: rgba(14,14,22,0.98); border: 1px solid rgba(99,102,241,0.25); border-radius: 12px;
-    box-shadow: 0 16px 48px rgba(0,0,0,0.5);
-    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s;
-  }
-  .site-menu:hover .site-dropdown, .site-menu:focus-within .site-dropdown, .site-menu.toque .site-dropdown {
-    opacity: 1; visibility: visible; transform: none;
-  }
-  .site-menu:hover .site-menu-btn i, .site-menu.toque .site-menu-btn i { transform: rotate(180deg); }
-  .site-dropdown a {
-    display: flex; align-items: center; gap: .8rem; padding: .65rem .8rem; border-radius: 8px;
-    color: #c8cde8; text-decoration: none; font-size: .88rem; font-weight: 600; transition: background .15s;
-  }
-  .site-dropdown a:hover, .site-dropdown a.ativo { background: rgba(99,102,241,0.12); }
-  .site-dropdown i { width: 1.1rem; text-align: center; color: #818cf8; }
-  .site-dropdown small { display: block; font-weight: 400; font-size: .74rem; color: #6868a0; margin-top: .1rem; }
+  .site-link:hover, .site-link.ativo { color: #e2e8f0; }
 
   .site-actions { display: flex; align-items: center; gap: .75rem; }
   .site-cta {

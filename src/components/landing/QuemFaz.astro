@@ -5,6 +5,14 @@ interface Props {
 }
 
 const { texto } = Astro.props;
+
+// Credenciais que podem aparecer em público. Nada de nome, número ou projeto de empregador.
+const credenciais = [
+  "C# e .NET desde 2012",
+  "Pós-graduação em Engenharia de Software em IA Aplicada (em andamento)",
+  "MBA em Gestão de Negócios de Tecnologia da Informação",
+  "Código aberto: dotnet-rag-documents e dotnet-mcp-library",
+];
 ---
 
 <section class="lp-section">
@@ -13,9 +21,23 @@ const { texto } = Astro.props;
     <div>
       <p class="section-label">Quem faz</p>
       <h2 class="lp-h2">Alexandre Campos</h2>
-      <p class="lp-about-role">Engenheiro de Software & IA · Campo Grande/MS</p>
+      <p class="lp-about-role">Arquiteto de IA · Engenheiro .NET Sênior · Campo Grande/MS</p>
       <p class="lp-about-p">{texto}</p>
-      <a href="/" class="lp-card-link">Ver portfólio completo →</a>
+      <ul class="lp-credenciais">
+        {credenciais.map(c => <li>{c}</li>)}
+      </ul>
+      <div class="lp-about-links">
+        <a href="https://www.linkedin.com/in/alexandre-campos-3725b18b/" target="_blank" rel="noopener" class="lp-card-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        <a href="https://github.com/alexandrecampos-dev" target="_blank" rel="noopener" class="lp-card-link"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="/artigos/" class="lp-card-link">Artigos →</a>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .lp-credenciais { list-style: none; padding: 0; margin: 1rem 0 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+  .lp-credenciais li { font-size: .86rem; line-height: 1.6; color: #a5a5cc; padding-left: 1.3rem; position: relative; }
+  .lp-credenciais li::before { content: "✓"; position: absolute; left: 0; color: #4ade80; font-weight: 700; }
+  .lp-about-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+</style>

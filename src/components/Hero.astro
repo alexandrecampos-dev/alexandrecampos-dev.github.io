@@ -2,7 +2,7 @@
 import { whatsappUrl } from "../data/contact";
 ---
 
-<section id="inicio" class="relative min-h-screen flex items-center overflow-hidden bg-grid">
+<section id="inicio" class="relative min-h-screen flex flex-col justify-center overflow-hidden bg-grid">
 
   <div class="blob-1" style="top:-150px;left:-200px;"></div>
   <div class="blob-2" style="top:80px;right:-150px;"></div>
@@ -12,44 +12,30 @@ import { whatsappUrl } from "../data/contact";
 
     <!-- Left -->
     <div>
-      <div class="animate-fade-in animate-delay-1" style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.28);border-radius:9999px;padding:.3rem .9rem;margin-bottom:1.75rem;">
-        <span style="width:7px;height:7px;border-radius:9999px;background:#4ade80;box-shadow:0 0 10px #4ade8099;"></span>
-        <span style="font-size:.74rem;color:#a5b4fc;font-weight:500;letter-spacing:.04em;font-family:'JetBrains Mono',monospace;">// disponível para projetos</span>
+      <div class="animate-fade-in animate-delay-1 hero-selo">
+        <span class="hero-selo-ponto"></span>
+        <span>Agenda aberta para novos projetos</span>
       </div>
 
-      <h1 class="animate-fade-in animate-delay-2 text-gradient hero-name">
-        Alexandre<br/>Campos
+      <h1 class="animate-fade-in animate-delay-2 hero-titulo">
+        Arquitetura de IA para produtos de software, <span class="text-gradient">do protótipo à produção.</span>
       </h1>
 
-      <div class="animate-fade-in animate-delay-3 hero-typed-row">
-        <span id="hero-typed" style="color:#9090c0;"></span><span class="cursor-blink"></span>
-      </div>
-
-      <!-- Stats -->
-      <div class="animate-fade-in animate-delay-3 hero-stats">
-        {[
-          { value: "10+", label: "anos de experiência" },
-          { value: ".NET", label: "stack principal" },
-          { value: "MCP · RAG", label: "foco atual" },
-        ].map(s => (
-          <div>
-            <div style="font-size:1.2rem;font-weight:800;color:#a5b4fc;letter-spacing:-.02em;line-height:1;">{s.value}</div>
-            <div style="font-size:.67rem;color:#4a4a68;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-top:4px;font-family:'JetBrains Mono',monospace;">{s.label}</div>
-          </div>
-        ))}
-        <div class="stats-divider"></div>
-        <div style="display:flex;align-items:center;gap:.45rem;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          <span style="font-size:.77rem;color:#4a4a68;font-weight:500;">Campo Grande, Brasil</span>
-        </div>
-      </div>
+      <p class="animate-fade-in animate-delay-3 hero-sub">
+        Sou Alexandre Campos, arquiteto de IA e engenheiro .NET desde 2012. Ajudo software houses e SaaS brasileiros a
+        colocar RAG, agentes e MCP em produção, com testes, avaliação e custo sob controle. Remoto, em português.
+      </p>
 
       <!-- CTAs -->
       <div class="animate-fade-in animate-delay-4 hero-ctas">
-        <a href="#solucoes" class="btn-primary">Ver soluções</a>
-        <a href="#projetos" class="btn-ghost">Projetos</a>
-        <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn-ghost"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="/engenharia-de-ia/#precos" class="btn-primary">Ver formatos e preços</a>
+        <a href={whatsappUrl("Olá, Alexandre! Vi seu site e quero agendar uma call técnica de 30 min sobre IA no nosso produto.")} target="_blank" rel="noopener" class="btn-ghost"><i class="fa-brands fa-whatsapp"></i> Agendar call técnica de 30 min</a>
       </div>
+
+      <p class="animate-fade-in animate-delay-4 hero-desvio">
+        Tem uma empresa ou clínica e quer um assistente no WhatsApp? Veja
+        <a href="/ia-para-empresas/">IA para empresas</a> ou <a href="/clinicas/">clínicas</a>.
+      </p>
     </div>
 
     <!-- Right: spinning ring -->
@@ -61,6 +47,13 @@ import { whatsappUrl } from "../data/contact";
     </div>
 
   </div>
+
+  <ul class="hero-prova animate-fade-in animate-delay-4">
+    <li><i class="fa-solid fa-code"></i>.NET desde 2012</li>
+    <li><a href="#projetos"><i class="fa-brands fa-github"></i>2 repositórios abertos de RAG e MCP</a></li>
+    <li><a href="/video/demo-assistente-clinicas.mp4" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i>Assistente de IA próprio rodando 24 h</a></li>
+    <li><i class="fa-solid fa-graduation-cap"></i>Pós em Engenharia de Software em IA Aplicada (em andamento)</li>
+  </ul>
 </section>
 
 <style>
@@ -77,39 +70,40 @@ import { whatsappUrl } from "../data/contact";
     width: 100%;
   }
 
-  .hero-name {
-    font-size: clamp(2.8rem, 5vw, 4.5rem);
+  .hero-selo {
+    display: inline-flex; align-items: center; gap: .5rem; background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.28); border-radius: 9999px; padding: .3rem .9rem; margin-bottom: 1.5rem;
+    font-size: .76rem; color: #a5b4fc; font-weight: 600; letter-spacing: .02em;
+  }
+  .hero-selo-ponto { width: 7px; height: 7px; border-radius: 9999px; background: #4ade80; box-shadow: 0 0 10px #4ade8099; }
+
+  .hero-titulo {
+    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
     font-weight: 800;
-    line-height: 1.06;
-    margin-bottom: 1rem;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
     letter-spacing: -.03em;
+    color: #e2e8f0;
   }
 
-  .hero-typed-row {
+  .hero-sub {
     font-size: 1.05rem;
-    color: #6b6b95;
-    font-weight: 500;
-    margin-bottom: 1.75rem;
-    min-height: 1.8rem;
-    display: flex;
-    align-items: center;
-    gap: 2px;
+    line-height: 1.8;
+    color: #8c8cb4;
+    max-width: 40rem;
+    margin-bottom: 2rem;
   }
 
-  .hero-stats {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    margin-bottom: 2.5rem;
-    flex-wrap: wrap;
-  }
+  .hero-desvio { margin-top: 1.4rem; font-size: .84rem; color: #6a6a95; }
+  .hero-desvio a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; }
 
-  .stats-divider {
-    width: 1px;
-    height: 2rem;
-    background: rgba(255,255,255,0.07);
-    align-self: center;
+  .hero-prova {
+    position: relative; z-index: 10; list-style: none; max-width: 72rem; margin: 0 auto; padding: 0 2rem 3rem;
+    display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; width: 100%;
   }
+  .hero-prova li, .hero-prova a { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; color: #8c8cb4; text-decoration: none; }
+  .hero-prova a:hover { color: #c7d2fe; }
+  .hero-prova i { color: #818cf8; }
 
   .hero-ctas {
     display: flex;
@@ -160,6 +154,8 @@ import { whatsappUrl } from "../data/contact";
 
   /* ── Responsivo ── */
   @media (max-width: 860px) {
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-prova { justify-content: center; text-align: center; }
     .hero-layout {
       grid-template-columns: 1fr;
       gap: 3rem;
@@ -167,28 +163,20 @@ import { whatsappUrl } from "../data/contact";
       text-align: center;
     }
 
-    .hero-stats {
-      justify-content: center;
-    }
-
     .hero-ctas {
-      justify-content: center;
-    }
-
-    .hero-typed-row {
       justify-content: center;
     }
 
     .hero-photo-wrap {
       display: flex;
       justify-content: center;
-      order: -1; /* foto acima do texto no mobile */
-      margin-bottom: 1rem;
+      /* no mobile a foto vem depois do texto, para a promessa ficar na primeira tela */
+      margin-top: .5rem;
     }
 
     .avatar-ring {
-      width: 220px !important;
-      height: 220px !important;
+      width: 160px !important;
+      height: 160px !important;
     }
   }
 
@@ -197,40 +185,10 @@ import { whatsappUrl } from "../data/contact";
       padding: 5rem 1.25rem 3rem;
     }
 
-    .hero-stats {
-      gap: 1.25rem;
-    }
-
-    .stats-divider {
-      display: none;
-    }
-
     .avatar-ring {
-      width: 180px !important;
-      height: 180px !important;
+      width: 140px !important;
+      height: 140px !important;
     }
   }
 </style>
 
-<script>
-  const roles = [
-    'Engenheiro de Software',
-    'Engenheiro de IA',
-    'Arquiteto .NET',
-    'Builder de Agentes MCP',
-    'RAG Pipeline Developer',
-  ];
-  const el = document.getElementById('hero-typed');
-  if (el) {
-    let ri = 0, ci = 0, deleting = false;
-    function tick() {
-      const word = roles[ri];
-      el.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
-      let delay = deleting ? 45 : 80;
-      if (!deleting && ci > word.length)  { delay = 1800; deleting = true; }
-      else if (deleting && ci < 0)        { deleting = false; ci = 0; ri = (ri + 1) % roles.length; delay = 400; }
-      setTimeout(tick, delay);
-    }
-    setTimeout(tick, 700);
-  }
-</script>

@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+
+// O artigo publicado mais recente, como prova de que o assunto é estudado e escrito, não só vendido.
+const [ultimo] = (await getCollection("artigos", a => !a.data.rascunho))
+  .sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime());
+---
+
+{ultimo && (
+  <section id="artigos" style="padding:5rem 2rem;max-width:72rem;margin:0 auto;border-top:1px solid rgba(255,255,255,0.06);">
+    <div class="fade-up">
+      <p class="section-label">Artigos</p>
+      <h2 style="font-size:2.2rem;font-weight:800;color:#e2e8f0;letter-spacing:-.03em;">O que eu escrevo</h2>
+      <div class="section-line"></div>
+    </div>
+    <a href={`/artigos/${ultimo.id}/`} class="card-gradient-border fade-up artigo-card">
+      <span class="artigo-tag">Mais recente</span>
+      <h3>{ultimo.data.titulo}</h3>
+      <p>{ultimo.data.resumo}</p>
+      <span class="artigo-link">Ler o artigo →</span>
+    </a>
+    <p class="fade-up" style="margin-top:1.25rem;">
+      <a href="/artigos/" class="artigo-link">Ver todos os artigos →</a>
+    </p>
+  </section>
+)}
+
+<style>
+  .artigo-card { display: flex; flex-direction: column; gap: .6rem; padding: 1.8rem; text-decoration: none; max-width: 48rem; }
+  .artigo-tag { font-family: var(--mono); font-size: .7rem; color: #67e8f9; text-transform: uppercase; letter-spacing: .08em; }
+  .artigo-card h3 { font-size: 1.2rem; font-weight: 800; color: #e2e8f0; line-height: 1.35; }
+  .artigo-card p { font-size: .92rem; line-height: 1.75; color: #8080a8; }
+  .artigo-link { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: #818cf8; text-decoration: none; }
+  .artigo-card:hover .artigo-link, a.artigo-link:hover { color: #c7d2fe; }
+</style>

@@ -24,11 +24,11 @@ export const projects: Project[] = [
     highlight: true,
   },
   {
-    name: "Plataforma de IA para SAP",
+    name: "Assistente de IA para clínicas",
     description:
-      "Plataforma enterprise de IA para SAP: geração de código, revisão técnica e documentação com motor multi-provedor (Groq, Azure AI, Ollama). 13 configurações de prompt para S/4HANA e ECC.",
-    tags: ["C#", ".NET 9", "Angular 18", "Python", "FastAPI", "PostgreSQL", "Azure", "SAP/ABAP"],
-    url: "https://github.com/alexandrecampos-dev",
+      "Produto próprio: agente com ferramentas que conversa, agenda, remarca e confirma consultas pelo Telegram e pelo WhatsApp. Clean Architecture, guardrails em camadas e 191 testes automatizados. Código privado; veja a demonstração em vídeo.",
+    tags: ["C#", ".NET 10", "Microsoft.Extensions.AI", "Agentes", "Guardrails", "Docker"],
+    url: "/clinicas/",
     highlight: false,
   },
 ];

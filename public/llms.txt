@@ -4,6 +4,12 @@
 
 Contato: WhatsApp +55 67 98144-1716 · alexandrerocampos@gmail.com · https://alexandrecamposia.com.br/
 
+## Formação
+
+- Pós-graduação em Engenharia de Software em IA Aplicada (em andamento).
+- MBA em Gestão de Negócios de Tecnologia da Informação.
+- C# e .NET desde 2012.
+
 ## Serviços
 
 - [Engenharia de IA para software houses e times de tecnologia](https://alexandrecamposia.com.br/engenharia-de-ia/): diagnóstico de IA (R$ 4.800, preço fechado, até 2 semanas), prova de conceito até a produção (a partir de R$ 11.000) e arquiteto de IA mensal (10 h por R$ 2.800 ou 20 h por R$ 5.000). RAG com fonte citada, agentes com guardrails, servidores MCP em .NET, Microsoft.Extensions.AI, avaliação automatizada e controle de custo por cliente.
@@ -13,6 +19,7 @@ Contato: WhatsApp +55 67 98144-1716 · alexandrerocampos@gmail.com · https://al
 ## Artigos
 
 - [Artigos técnicos sobre IA em produção](https://alexandrecamposia.com.br/artigos/): avaliação de LLM, custo, guardrails, RAG e MCP em .NET.
+- [Palestras e workshops](https://alexandrecamposia.com.br/palestras/): IA na prática para empresas, IA segura com dados da empresa, agentes com MCP e RAG.
 
 ## Código aberto
 

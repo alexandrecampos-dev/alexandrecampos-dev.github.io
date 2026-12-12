@@ -44,6 +44,10 @@ export const person = {
     "Microsoft Agent Framework",
     "PostgreSQL e pgvector",
   ],
+  hasCredential: [
+    { "@type": "EducationalOccupationalCredential", name: "Pós-graduação em Engenharia de Software em IA Aplicada (em andamento)", credentialCategory: "Pós-graduação lato sensu" },
+    { "@type": "EducationalOccupationalCredential", name: "MBA em Gestão de Negócios de Tecnologia da Informação", credentialCategory: "MBA" },
+  ],
   sameAs: [
     "https://www.linkedin.com/in/alexandre-campos-3725b18b/",
     "https://github.com/alexandrecampos-dev",

@@ -2,16 +2,40 @@
 import LandingLayout from "../components/landing/LandingLayout.astro";
 import QuemFaz from "../components/landing/QuemFaz.astro";
 import ChamadaFinal from "../components/landing/ChamadaFinal.astro";
-import { whatsappUrl } from "../data/contact";
+import { EMAIL, whatsappUrl } from "../data/contact";
 import { servicoEngenhariaIA } from "../data/seo";
 
 const ctaMsg = "Olá, Alexandre! Sou de um time de tecnologia e quero agendar uma call técnica de 30 min sobre IA.";
 
 const trust = [
   { icon: "fa-solid fa-code", text: ".NET desde 2012" },
-  { icon: "fa-solid fa-robot", text: "LLMs, RAG e agentes em produção" },
+  { icon: "fa-brands fa-github", text: "Código aberto no GitHub" },
   { icon: "fa-solid fa-vial-circle-check", text: "Entrega com testes e avaliação" },
-  { icon: "fa-solid fa-globe", text: "Remoto, todo o Brasil" },
+  { icon: "fa-solid fa-file-signature", text: "Contrato, NDA e nota fiscal" },
+];
+
+// O momento em que o CTO se reconhece. Tirado do artigo "do protótipo à produção".
+const dores = [
+  { q: "O protótipo impressionou na demo e travou antes da produção.", a: "Falta avaliação, limite de custo e regra no código. É engenharia, não modelo." },
+  { q: "O cliente pediu IA e ninguém no time fez isso antes.", a: "Vocês constroem. Eu reviso a arquitetura e os PRs e evito os erros caros." },
+  { q: "A fatura do provedor chega e ninguém sabe explicar.", a: "Custo medido por funcionalidade e por cliente, e o modelo certo para cada tarefa." },
+  { q: "Contratar um engenheiro de IA sênior não cabe no orçamento.", a: "Um arquiteto por 10 ou 20 horas no mês custa uma fração de uma contratação." },
+];
+
+// O que já existe e reduz o risco de começar, junto num lugar só.
+const baixoRisco = [
+  "Call técnica de 30 minutos sem custo",
+  "Diagnóstico com preço fechado, abatido da prova de conceito se ela vier em até 60 dias",
+  "Mensal sem fidelidade: aviso de 30 dias para encerrar",
+  "Código no repositório de vocês, desde o primeiro commit",
+  "Acordo de confidencialidade (NDA) quando a empresa pedir",
+  "Contrato por escrito e nota fiscal de pessoa jurídica",
+];
+
+const call = [
+  "Você descreve o produto e onde quer (ou já tentou) usar IA.",
+  "Eu faço perguntas sobre arquitetura, dados e custo.",
+  "Você sai com uma opinião franca: onde a IA se paga, onde não se paga e qual seria o primeiro passo.",
 ];
 
 const ofertas = [
@@ -35,7 +59,7 @@ const provas = [
   "Microsoft.Extensions.AI com laço de ferramentas e provedor trocável por configuração",
   "Ferramentas ligadas à conversa: o modelo não consegue agir em nome de outro usuário",
   "Guardrails em 4 camadas, incluindo marcador canário contra vazamento do prompt",
-  "Mais de 190 testes automatizados, inclusive do laço de ferramentas real com modelo roteirizado",
+  "191 testes automatizados, inclusive do laço de ferramentas real com modelo roteirizado",
   "Tempo máximo por mensagem, filas ordenadas por conversa e desligamento sem perder mensagens",
 ];
 
@@ -47,10 +71,19 @@ const repositorios = [
 // Preços: manter igual a src/data/seo.ts e ao folheto do kit de prospecção.
 const formatos = [
   { tag: "Porta de entrada", nome: "Diagnóstico de IA", valor: "R$ 4.800", nota: "preço fechado · até 2 semanas", destaque: false,
+    extra: "O valor é abatido da prova de conceito se ela for contratada em até 60 dias.",
+    cta: "Começar pelo Diagnóstico",
+    msg: "Olá, Alexandre! Quero começar pelo Diagnóstico de IA. Nosso produto é em [stack] e o desafio hoje é: ",
     itens: ["Conversa com o time e leitura da arquitetura e do código", "Casos de uso de IA priorizados, com custo estimado por chamada", "Riscos de segurança e LGPD", "Arquitetura recomendada e plano de prova de conceito", "Documento + call de apresentação"] },
-  { tag: "Recomendado", nome: "Arquiteto de IA mensal", valor: "R$ 2.800/mês", nota: "10 h por mês · 20 h por R$ 5.000", destaque: true,
+  { tag: "Recomendado", nome: "Arquiteto de IA mensal", valor: "R$ 2.800/mês", nota: "10 h por mês · equivale a R$ 280/h", destaque: true,
+    extra: "Ou 20 h por R$ 5.000/mês, equivalente a R$ 250/h.",
+    cta: "Quero um arquiteto de IA no time",
+    msg: "Olá, Alexandre! Sou [cargo] na [empresa]. Quero conversar sobre o Arquiteto de IA mensal. Nosso produto é em [stack] e o desafio hoje é: ",
     itens: ["Revisão de arquitetura e dos PRs de IA", "Call semanal com o time", "Apoio em incidentes de IA", "Decisões de modelo, provedor e custo", "Sem fidelidade: aviso de 30 dias"] },
   { tag: "Projeto fechado", nome: "Prova de conceito até a produção", valor: "a partir de R$ 11.000", nota: "proposta por escopo", destaque: false,
+    extra: "",
+    cta: "Pedir proposta de PoC",
+    msg: "Olá, Alexandre! Quero uma proposta de prova de conceito de IA. O caso é: ",
     itens: ["Critério de sucesso combinado antes (qualidade, custo, latência)", "Código no repositório de vocês", "Testes automatizados e avaliação das respostas", "Observabilidade e documentação de arquitetura", "Transferência para o time"] },
 ];
 const faq = [
@@ -89,23 +122,116 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgve
     <div class="blob-1" style="top:-200px;left:-250px;"></div>
     <div class="blob-2" style="top:60px;right:-200px;"></div>
     <div class="lp-wrap lp-hero-inner">
-      <p class="lp-kicker animate-fade-in animate-delay-1">Engenharia de IA · para times de tecnologia</p>
+      <p class="lp-kicker animate-fade-in animate-delay-1">Arquiteto de IA para software houses e SaaS · remoto, em português</p>
       <h1 class="lp-h1 animate-fade-in animate-delay-2">
-        IA no seu produto, <span class="text-gradient">pronta para produção</span>.
+        Seu time já sabe construir software. <span class="text-gradient">Eu entro com a arquitetura de IA.</span>
       </h1>
       <p class="lp-sub animate-fade-in animate-delay-3">
-        RAG, agentes, servidores MCP e guardrails para software houses, SaaS e times de TI. Entrego com arquitetura
-        limpa, testes e avaliação das respostas, e o seu time assume sem depender de mim.
+        Arquiteto de IA sênior por algumas horas no mês: reviso a arquitetura e os PRs de IA do seu time, participo de
+        uma call semanal e ajudo a decidir modelo, custo e segurança. RAG, agentes e MCP em .NET, com testes e
+        avaliação. A partir de R$ 2.800/mês, sem fidelidade.
       </p>
       <div class="lp-ctas animate-fade-in animate-delay-4">
         <a href={whatsappUrl(ctaMsg)} target="_blank" rel="noopener" class="lp-btn">
-          <i class="fa-brands fa-whatsapp"></i> Agendar call técnica de 30 min
+          <i class="fa-brands fa-whatsapp"></i> Agendar call técnica de 30 min (sem custo)
         </a>
-        <a href="#prova" class="lp-btn-ghost">Ver como eu construo</a>
+        <a href="#precos" class="lp-btn-ghost">Ver formatos e preços</a>
       </div>
+      <p class="lp-hero-nota animate-fade-in animate-delay-4">Você fala direto comigo, sem vendedor.</p>
       <ul class="lp-trust animate-fade-in animate-delay-4">
         {trust.map(t => <li><i class={t.icon}></i>{t.text}</li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="lp-section">
+    <div class="lp-wrap">
+      <div class="fade-up">
+        <p class="section-label">O problema</p>
+        <h2 class="lp-h2">Isso soa familiar?</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="lp-grid-2">
+        {dores.map((d, i) => (
+          <div class="card-gradient-border fade-up lp-pain" style={`transition-delay:${i * 0.08}s`}>
+            <h3>{d.q}</h3>
+            <p>{d.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="precos" class="lp-section">
+    <div class="lp-wrap">
+      <div class="fade-up">
+        <p class="section-label">Formatos e preços</p>
+        <h2 class="lp-h2">Três formatos. O caminho que eu recomendo: Diagnóstico, depois mensal.</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="lp-grid-3">
+        {formatos.map((f, i) => (
+          <div class:list={["card-gradient-border fade-up lp-plano", { destaque: f.destaque }]} style={`transition-delay:${i * 0.08}s`}>
+            <span class="lp-plano-tag">{f.tag}</span>
+            <h3>{f.nome}</h3>
+            <p class="lp-plano-valor">{f.valor}<small>{f.nota}</small></p>
+            {f.extra && <p class="lp-plano-extra">{f.extra}</p>}
+            <ul>{f.itens.map(item => <li>{item}</li>)}</ul>
+            <a href={whatsappUrl(f.msg)} target="_blank" rel="noopener" class="lp-btn lp-plano-cta">
+              <i class="fa-brands fa-whatsapp"></i> {f.cta}
+            </a>
+          </div>
+        ))}
+      </div>
+      <div class="lp-risco fade-up">
+        <h3>Baixo risco para começar</h3>
+        <ul class="lp-lista">{baixoRisco.map(r => <li>{r}</li>)}</ul>
+      </div>
+      <p class="lp-aviso fade-up">
+        Valores para pessoa jurídica, com nota fiscal. Hora avulsa: R$ 280. Se não houver um caso de IA que se pague no
+        seu produto, eu digo na call.
+      </p>
+      <div class="lp-chips fade-up" style="margin-top:2rem;">
+        {stack.map(s => <span>{s}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="prova" class="lp-section">
+    <div class="lp-wrap">
+      <div class="fade-up">
+        <p class="section-label">Como eu construo</p>
+        <h2 class="lp-h2">Não acredite no que eu digo. Leia o código.</h2>
+        <div class="section-line"></div>
+        <p class="lp-sub-sm">
+          Ainda não tenho cases públicos de consultoria de IA: o que construí para empresas está sob confidencialidade.
+          Por isso deixo código aberto e um produto próprio rodando.
+        </p>
+      </div>
+      <div class="lp-portas fade-up">
+        {repositorios.map(r => (
+          <a href={r.url} target="_blank" rel="noopener" class="card-gradient-border lp-porta">
+            <span class="lp-plano-tag"><i class="fa-brands fa-github"></i> código aberto</span>
+            <h3>{r.nome}</h3>
+            <p>{r.d}</p>
+          </a>
+        ))}
+      </div>
+      <div class="fade-up lp-prova-bot">
+        <h3>Um agente com ferramentas rodando 24 h (produto próprio)</h3>
+        <p>
+          Um assistente para clínicas que conversa, agenda, remarca e confirma consultas. O domínio é clínica; os
+          problemas são os de qualquer SaaS com IA: isolamento por usuário, custo, guardrails e testes.
+        </p>
+        <ul class="lp-lista">
+          {provas.map(p => <li>{p}</li>)}
+        </ul>
+        <p class="lp-prova-links">
+          <a href="/video/demo-assistente-clinicas.mp4" target="_blank" rel="noopener" class="lp-card-link"><i class="fa-solid fa-play"></i> Ver o vídeo de 1min30</a>
+          <a href="/artigos/ia-do-prototipo-a-producao/" class="lp-card-link">Ler o artigo: do protótipo à produção →</a>
+        </p>
+        <p class="lp-prova-nota">O repositório do assistente é privado. Mostro o código numa call, com tela compartilhada.</p>
+      </div>
     </div>
   </section>
 
@@ -131,32 +257,6 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgve
     </div>
   </section>
 
-  <section id="prova" class="lp-section">
-    <div class="lp-wrap">
-      <div class="fade-up">
-        <p class="section-label">Como eu construo</p>
-        <h2 class="lp-h2">Exemplo: assistente de atendimento com agente e ferramentas</h2>
-        <div class="section-line"></div>
-        <p class="lp-sub-sm">
-          Um assistente para clínicas, que conversa, agenda, remarca e confirma consultas pelo Telegram. As decisões de
-          arquitetura são as mesmas que levo para o produto de vocês:
-        </p>
-      </div>
-      <ul class="lp-lista fade-up">
-        {provas.map(p => <li>{p}</li>)}
-      </ul>
-      <div class="lp-portas fade-up" style="margin-top:2rem;">
-        {repositorios.map(r => (
-          <a href={r.url} target="_blank" rel="noopener" class="card-gradient-border lp-porta">
-            <span class="lp-plano-tag"><i class="fa-brands fa-github"></i> código aberto</span>
-            <h3>{r.nome}</h3>
-            <p>{r.d}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section class="lp-section">
     <div class="lp-wrap">
       <div class="fade-up">
@@ -176,37 +276,39 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgve
     </div>
   </section>
 
-  <section id="precos" class="lp-section">
+  <section class="lp-section">
     <div class="lp-wrap">
       <div class="fade-up">
-        <p class="section-label">Formatos e preços</p>
-        <h2 class="lp-h2">Três jeitos de trabalharmos juntos</h2>
+        <p class="section-label">Primeiro passo</p>
+        <h2 class="lp-h2">O que acontece na call de 30 minutos</h2>
         <div class="section-line"></div>
       </div>
-      <div class="lp-grid-3">
-        {formatos.map((f, i) => (
-          <div class:list={["card-gradient-border fade-up lp-plano", { destaque: f.destaque }]} style={`transition-delay:${i * 0.08}s`}>
-            <span class="lp-plano-tag">{f.tag}</span>
-            <h3>{f.nome}</h3>
-            <p class="lp-plano-valor">{f.valor}<small>{f.nota}</small></p>
-            <ul>{f.itens.map(item => <li>{item}</li>)}</ul>
-            <a href={whatsappUrl(`Olá, Alexandre! Quero conversar sobre o formato ${f.nome}.`)} target="_blank" rel="noopener" class="lp-card-link">
-              <i class="fa-brands fa-whatsapp"></i> Conversar sobre isso
-            </a>
-          </div>
-        ))}
-      </div>
-      <p class="lp-aviso fade-up">
-        Valores para pessoa jurídica, com nota fiscal. Hora avulsa: R$ 280. A call técnica de 30 minutos é sem custo:
-        se não houver um caso de IA que se pague no seu produto, eu digo.
+      <ol class="lp-call fade-up">
+        {call.map(c => <li>{c}</li>)}
+      </ol>
+      <p class="lp-sub-sm fade-up" style="margin:1.5rem 0 0;">
+        Sem apresentação de vendas. Se fizer sentido, mando uma proposta por escrito. Se não fizer, eu digo na hora.
       </p>
-      <div class="lp-chips fade-up" style="margin-top:2rem;">
-        {stack.map(s => <span>{s}</span>)}
+      <p class="lp-nao-e fade-up">
+        <strong>Não é para você se</strong> você procura um time terceirizado para construir o produto inteiro, ou
+        alguém para "colocar um chatbot" sem métrica de qualidade.
+      </p>
+      <div class="lp-escrever fade-up">
+        <div>
+          <h3>Prefere escrever? Mande sua dúvida de arquitetura.</h3>
+          <p>
+            Descreva em poucas linhas o que o seu time está tentando fazer com IA. Eu respondo por e-mail, sem custo e
+            sem call.
+          </p>
+        </div>
+        <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Dúvida de arquitetura de IA")}&body=${encodeURIComponent("Olá, Alexandre!\n\nEmpresa e produto:\nStack:\nO que queremos fazer com IA:\nOnde travamos:\n")}`} class="lp-btn-ghost">
+          <i class="fa-solid fa-envelope"></i> Escrever por e-mail
+        </a>
       </div>
     </div>
   </section>
 
-  <QuemFaz texto="Programo desde 2012 em C# e .NET, do .NET Framework ao .NET 10, e hoje trabalho com IA generativa em produção: agentes, RAG, servidores MCP e integração de LLMs a sistemas enterprise. Uso Clean Architecture, DDD e TDD, e trato prompt e avaliação como código: versionado, testado e revisado." />
+  <QuemFaz texto="Programo desde 2012 em C# e .NET, do .NET Framework ao .NET 10, e hoje trabalho com IA generativa em produção: agentes, RAG, servidores MCP e integração de LLMs a sistemas de empresas. Uso Clean Architecture, DDD e TDD, e trato prompt e avaliação como código: versionado, testado e revisado." />
 
   <section class="lp-section">
     <div class="lp-wrap lp-faq-wrap">
