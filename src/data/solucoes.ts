@@ -20,7 +20,7 @@ export const solucoes: Solucao[] = [
     desc: "RAG, agentes, servidores MCP e guardrails em .NET, entregues com testes e avaliação, prontos para produção.",
     para: "Software houses, SaaS e times de TI",
     icon: "fa-solid fa-code",
-    entrada: "Arquiteto de IA mensal a partir de R$ 2.800 · Diagnóstico por R$ 4.800",
+    entrada: "Diagnóstico de IA por R$ 4.800 · Arquiteto de IA mensal a partir de R$ 2.800",
   },
   {
     href: "/ia-para-empresas/",
@@ -29,7 +29,7 @@ export const solucoes: Solucao[] = [
     desc: "Assistente no WhatsApp e no Telegram, IA sobre os seus documentos e automação de processos, com escopo e preço fechados.",
     para: "Donos e gestores de pequenas e médias empresas",
     icon: "fa-solid fa-building",
-    entrada: "Conversa gratuita de 30 min e proposta com preço fechado",
+    entrada: "Assistente no WhatsApp a partir de R$ 2.900 + R$ 490/mês · proposta com preço fechado",
   },
   {
     href: "/clinicas/",

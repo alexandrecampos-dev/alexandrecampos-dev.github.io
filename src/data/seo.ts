@@ -8,7 +8,7 @@
 import { EMAIL } from "./contact";
 
 export const SITE = "https://alexandrecamposia.com.br";
-export const OG_IMAGE = `${SITE}/og-image.png`;
+export const OG_IMAGE = `${SITE}/og-image.jpg`;
 
 const PERSON_ID = `${SITE}/#alexandre`;
 const SERVICE_ID = `${SITE}/engenharia-de-ia/#servico`;
@@ -125,3 +125,42 @@ export const website = {
 export function jsonLd(extra: object[] = []) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [website, person, ...extra] });
 }
+
+/** Assistente de IA para empresas (/ia-para-empresas/). Preço igual ao da página e ao de clínicas. */
+export const servicoIAEmpresas = {
+  "@type": "Service",
+  "@id": `${SITE}/ia-para-empresas/#servico`,
+  name: "Inteligência artificial para empresas: assistente no WhatsApp, IA sobre documentos e automação",
+  serviceType: "Implantação de inteligência artificial",
+  provider: { "@id": PERSON_ID },
+  url: `${SITE}/ia-para-empresas/`,
+  areaServed: [{ "@type": "City", name: "Campo Grande" }, { "@type": "Country", name: "Brasil" }],
+  offers: oferta(
+    "Assistente de atendimento no WhatsApp",
+    "Implantação a partir de R$ 2.900 e mensalidade a partir de R$ 490, com hospedagem, IA, monitoramento e suporte. Outros projetos com proposta de preço fechado.",
+    { minPrice: 2900 },
+  ),
+};
+
+/** Assistente de IA para clínicas (/clinicas/). */
+export const servicoClinicas = {
+  "@type": "Service",
+  "@id": `${SITE}/clinicas/#servico`,
+  name: "Assistente de IA no WhatsApp para clínicas e consultórios",
+  serviceType: "Atendimento automatizado com IA para clínicas",
+  provider: { "@id": PERSON_ID },
+  url: `${SITE}/clinicas/`,
+  areaServed: [{ "@type": "City", name: "Campo Grande" }, { "@type": "Country", name: "Brasil" }],
+  audience: { "@type": "Audience", audienceType: "Clínicas médicas, odontológicas, de estética, fisioterapia e psicologia" },
+  offers: oferta(
+    "Assistente de IA para clínicas",
+    "Implantação a partir de R$ 2.900 e mensalidade a partir de R$ 490, com hospedagem, IA, monitoramento e suporte. Teste gratuito.",
+    { minPrice: 2900 },
+  ),
+};
+
+/** FAQPage a partir de pares pergunta e resposta. */
+export const faqPage = (faq: { q: string; a: string }[]) => ({
+  "@type": "FAQPage",
+  mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});

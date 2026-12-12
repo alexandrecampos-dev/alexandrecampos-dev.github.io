@@ -1,5 +1,5 @@
 ---
-titulo: "Chatbot responde. Agente executa. E isso muda o risco do projeto inteiro"
+titulo: "Chatbot ou agente de IA: qual a diferença e por que o risco muda"
 resumo: "A diferença entre chatbot e agente de IA, por que o agente pede outra arquitetura e as regras de permissão e auditoria que eu sigo antes de dar autonomia a um agente."
 publicado: 2026-12-12
 tags: ["Agentes de IA", "Segurança", "Governança de IA", "Arquitetura"]

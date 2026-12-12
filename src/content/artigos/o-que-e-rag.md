@@ -1,5 +1,5 @@
 ---
-titulo: "Quer que a IA responda com base nos documentos da empresa? Isso tem nome: RAG"
+titulo: "O que é RAG? IA que responde com base nos documentos da sua empresa"
 resumo: "O que é RAG em três etapas, por que a busca é por significado e não por palavra, por que a resposta precisa citar a fonte e o que perguntar a quem quer te vender um."
 publicado: 2026-12-12
 tags: ["RAG", "IA para empresas", "Busca semântica", ".NET"]

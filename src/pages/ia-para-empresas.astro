@@ -5,6 +5,8 @@ import Demonstracao from "../components/landing/Demonstracao.astro";
 import ChamadaFinal from "../components/landing/ChamadaFinal.astro";
 import { whatsappUrl } from "../data/contact";
 import { services } from "../data/services";
+import { CREDENCIAIS_NEGOCIO } from "../data/credenciais";
+import { faqPage, servicoIAEmpresas } from "../data/seo";
 
 const ctaMsg = "Olá, Alexandre! Vi a página de IA para empresas e quero agendar a conversa gratuita de 30 min.";
 
@@ -49,8 +51,9 @@ const faq = [
 
 <LandingLayout
   title="Inteligência Artificial para Empresas em Campo Grande/MS | Alexandre Campos"
-  description="Assistente de IA no WhatsApp e no Telegram, IA sobre os documentos da empresa e automação de processos. Engenheiro de software em Campo Grande/MS, com escopo e preço fechados."
+  description="Assistente de IA no WhatsApp a partir de R$ 2.900 + R$ 490/mês, IA sobre os seus documentos e automação. Engenheiro em Campo Grande/MS, com escopo e preço fechados."
   ctaMensagem={ctaMsg}
+  schema={[servicoIAEmpresas, faqPage(faq)]}
 >
     <!-- Hero -->
     <section class="lp-hero bg-grid">
@@ -64,7 +67,7 @@ const faq = [
         </h1>
         <p class="lp-sub animate-fade-in animate-delay-3">
           Assistentes no WhatsApp e no Telegram, busca inteligente nos seus documentos e automação de processos, feitos sob medida
-          por um engenheiro de software com mais de 10 anos de experiência.
+          por um engenheiro de software que programa desde 2012. Assistente no WhatsApp a partir de R$ 2.900 + R$ 490/mês.
         </p>
         <div class="lp-ctas animate-fade-in animate-delay-4">
           <a href={whatsappUrl(ctaMsg)} target="_blank" rel="noopener" class="lp-btn">
@@ -183,7 +186,7 @@ const faq = [
       ctaMensagem="Olá, Alexandre! Quero ver a demonstração do assistente de IA."
     />
 
-    <QuemFaz texto="Programo desde 2012, com .NET, Angular, Python e cloud, e hoje trabalho com IA generativa em produção: agentes, RAG (IA sobre documentos), MCP e integração de LLMs a sistemas empresariais. Tenho MBA em gestão de TI, faço pós-graduação em Engenharia de Software em IA Aplicada e já atuei como consultor em gestão ágil. Por isso, começo pelo problema do negócio, e não pela tecnologia." />
+    <QuemFaz texto="Programo desde 2012 e trabalho com IA generativa em produção: assistentes que conversam e executam tarefas, IA que responde com base em documentos e integração com os sistemas da empresa. Já atuei como consultor de gestão ágil, e por isso começo pelo problema do negócio, e não pela tecnologia." credenciais={CREDENCIAIS_NEGOCIO} />
 
     <!-- FAQ -->
     <section class="lp-section">

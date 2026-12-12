@@ -49,8 +49,8 @@ const ofertas = [
 
 const passos = [
   { t: "Call técnica de 30 min", d: "Entendo o produto, a arquitetura e o problema. Digo com franqueza onde a IA ajuda e onde não ajuda." },
-  { t: "Prova de conceito", d: "Escopo curto, com critério de sucesso combinado antes (qualidade, custo por chamada, latência)." },
-  { t: "Entrega para produção", d: "Código revisável, testes automatizados, avaliação das respostas, logs e documentação de arquitetura." },
+  { t: "Diagnóstico de IA", d: "Em até 2 semanas leio a arquitetura e o código, priorizo os casos de uso com custo por chamada e entrego o plano por escrito. Preço fechado." },
+  { t: "Prova de conceito ou mensal", d: "Vocês escolhem: eu construo a PoC com critério de sucesso combinado antes, ou o time constrói e eu acompanho como arquiteto mensal." },
   { t: "Transferência", d: "O time de vocês assume: pair programming, ADRs e o passo a passo para evoluir sem depender de mim." },
 ];
 
@@ -70,13 +70,13 @@ const repositorios = [
 
 // Preços: manter igual a src/data/seo.ts e ao folheto do kit de prospecção.
 const formatos = [
-  { tag: "Porta de entrada", nome: "Diagnóstico de IA", valor: "R$ 4.800", nota: "preço fechado · até 2 semanas", destaque: false,
+  { tag: "Comece por aqui", nome: "Diagnóstico de IA", valor: "R$ 4.800", nota: "preço fechado · até 2 semanas", destaque: true,
     extra: "O valor é abatido da prova de conceito se ela for contratada em até 60 dias.",
     cta: "Começar pelo Diagnóstico",
     msg: "Olá, Alexandre! Quero começar pelo Diagnóstico de IA. Nosso produto é em [stack] e o desafio hoje é: ",
     itens: ["Conversa com o time e leitura da arquitetura e do código", "Casos de uso de IA priorizados, com custo estimado por chamada", "Riscos de segurança e LGPD", "Arquitetura recomendada e plano de prova de conceito", "Documento + call de apresentação"] },
-  { tag: "Recomendado", nome: "Arquiteto de IA mensal", valor: "R$ 2.800/mês", nota: "10 h por mês · equivale a R$ 280/h", destaque: true,
-    extra: "Ou 20 h por R$ 5.000/mês, equivalente a R$ 250/h.",
+  { tag: "Continuidade", nome: "Arquiteto de IA mensal", valor: "R$ 2.800/mês", nota: "10 h por mês · sem fidelidade", destaque: false,
+    extra: "Ou 20 h por mês por R$ 5.000.",
     cta: "Quero um arquiteto de IA no time",
     msg: "Olá, Alexandre! Sou [cargo] na [empresa]. Quero conversar sobre o Arquiteto de IA mensal. Nosso produto é em [stack] e o desafio hoje é: ",
     itens: ["Revisão de arquitetura e dos PRs de IA", "Call semanal com o time", "Apoio em incidentes de IA", "Decisões de modelo, provedor e custo", "Sem fidelidade: aviso de 30 dias"] },
@@ -101,8 +101,8 @@ const faq = [
     a: "O Diagnóstico sai em até 2 semanas. Uma prova de conceito com escopo curto costuma levar de 4 a 6 semanas até a produção, com critério de sucesso combinado antes. O prazo exato vai na proposta." },
   { q: "Atende remoto? Em qual idioma?",
     a: "Sim, remoto, para empresas de todo o Brasil, com reuniões em português. Trabalho no repositório e nas ferramentas de vocês, com combinados de horário por escrito." },
-  { q: "Tem cases ou clientes de referência?",
-    a: "Não publico nomes nem números: o que construí com IA em produção foi feito dentro de empresas e está sob confidencialidade. O seu projeto terá o mesmo tratamento. O que posso dizer é o que já fiz: estruturei uma área de IA do zero, criei um gateway com mais de um provedor de LLM e cobrança por consumo de tokens por cliente, levei agentes com RAG e guardrails do spike à produção com decisão de seguir ou parar por métricas, e implantei governança com base no NIST AI RMF e no OWASP Top 10 para LLM. O que dá para verificar antes de contratar: dois repositórios abertos no GitHub, um assistente de IA próprio rodando 24 horas, com vídeo e código que mostro em call, e os artigos técnicos. E o começo é de baixo risco: call de 30 minutos sem custo e Diagnóstico com preço fechado." },
+  { q: "Onde eu vejo o seu trabalho antes de contratar?",
+    a: "Em três lugares: dois repositórios abertos no GitHub (RAG e MCP em .NET), um assistente de IA próprio rodando 24 horas, com vídeo e código que mostro em call, e os artigos técnicos. Em produção, dentro de empresas, já estruturei uma área de IA do zero, criei um gateway com mais de um provedor de LLM e cobrança por consumo de tokens por cliente, levei agentes com RAG e guardrails do spike à produção e implantei governança com base no NIST AI RMF e no OWASP Top 10 para LLM. Esses trabalhos estão sob confidencialidade, por isso não cito nomes nem números, e o seu projeto terá o mesmo tratamento. Para começar com pouco risco: call de 30 minutos sem custo e Diagnóstico com preço fechado." },
   { q: "Tem contrato e nota fiscal?",
     a: "Sim. Todo trabalho tem proposta e contrato por escrito, acordo de confidencialidade quando a empresa pedir e nota fiscal de serviço emitida por pessoa jurídica." },
 ];
@@ -115,8 +115,8 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
 ---
 
 <LandingLayout
-  title="Arquiteto de IA para Software Houses: RAG, Agentes e MCP em .NET | Alexandre Campos"
-  description="Consultoria de arquitetura e engenharia de IA para software houses e SaaS, remota e em português: diagnóstico de IA (R$ 4.800), prova de conceito até a produção e arquiteto de IA mensal. RAG, agentes, MCP em .NET, avaliação e custo de LLM."
+  title="Arquiteto de IA para software houses: RAG, agentes e MCP em .NET"
+  description="Consultoria de arquitetura de IA para software houses e SaaS: Diagnóstico por R$ 4.800, arquiteto mensal a partir de R$ 2.800 e PoC até a produção. Remoto, em português."
   ctaMensagem={ctaMsg}
   schema={[servicoEngenhariaIA, faqSchema]}
 >
@@ -129,9 +129,9 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
         Seu time já sabe construir software. <span class="text-gradient">Eu entro com a arquitetura de IA.</span>
       </h1>
       <p class="lp-sub animate-fade-in animate-delay-3">
-        Arquiteto de IA sênior por algumas horas no mês: reviso a arquitetura e os PRs de IA do seu time, participo de
-        uma call semanal e ajudo a decidir modelo, custo e segurança. RAG, agentes e MCP em .NET, com testes e
-        avaliação. A partir de R$ 2.800/mês, sem fidelidade.
+        Arquiteto de IA sênior para o seu time, sem contratação. Começo por um Diagnóstico de IA com preço fechado
+        (R$ 4.800, até 2 semanas) e, se fizer sentido, sigo no mês a mês revisando a arquitetura e os PRs de IA, com
+        call semanal. RAG, agentes e MCP em .NET, com testes e avaliação.
       </p>
       <div class="lp-ctas animate-fade-in animate-delay-4">
         <a href={whatsappUrl(ctaMsg)} target="_blank" rel="noopener" class="lp-btn">
@@ -190,12 +190,9 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
         <ul class="lp-lista">{baixoRisco.map(r => <li>{r}</li>)}</ul>
       </div>
       <p class="lp-aviso fade-up">
-        Valores para pessoa jurídica, com nota fiscal. Hora avulsa: R$ 280. Se não houver um caso de IA que se pague no
+        Valores para pessoa jurídica, com nota fiscal. Se não houver um caso de IA que se pague no
         seu produto, eu digo na call.
       </p>
-      <div class="lp-chips fade-up" style="margin-top:2rem;">
-        {stack.map(s => <span>{s}</span>)}
-      </div>
     </div>
   </section>
 
@@ -233,6 +230,9 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
           <a href="/artigos/ia-do-prototipo-a-producao/" class="lp-card-link">Ler o artigo: do protótipo à produção →</a>
         </p>
         <p class="lp-prova-nota">O repositório do assistente é privado. Mostro o código numa call, com tela compartilhada.</p>
+        <div class="lp-chips" style="margin-top:1.4rem;">
+          {stack.map(s => <span>{s}</span>)}
+        </div>
       </div>
     </div>
   </section>

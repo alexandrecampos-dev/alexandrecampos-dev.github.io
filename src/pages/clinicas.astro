@@ -4,6 +4,8 @@ import QuemFaz from "../components/landing/QuemFaz.astro";
 import Demonstracao from "../components/landing/Demonstracao.astro";
 import ChamadaFinal from "../components/landing/ChamadaFinal.astro";
 import { whatsappUrl } from "../data/contact";
+import { CREDENCIAIS_NEGOCIO } from "../data/credenciais";
+import { faqPage, servicoClinicas } from "../data/seo";
 
 const ctaMsg = "Olá, Alexandre! Tenho uma clínica e quero conhecer o assistente de IA para WhatsApp.";
 
@@ -70,9 +72,10 @@ const faq = [
 ---
 
 <LandingLayout
-  title="Assistente de IA no WhatsApp para Clínicas e Consultórios em Campo Grande/MS | Alexandre Campos"
-  description="Assistente de IA para clínicas médicas, odontológicas, de estética, fisioterapia e psicologia: responde pacientes 24h, agenda, confirma consultas e reduz faltas no WhatsApp e no Telegram. Campo Grande/MS."
+  title="Assistente de IA no WhatsApp para clínicas em Campo Grande/MS"
+  description="Responde pacientes 24h, agenda e confirma consultas no WhatsApp. Para clínicas e consultórios. A partir de R$ 2.900 + R$ 490/mês, com teste gratuito."
   ctaMensagem={ctaMsg}
+  schema={[servicoClinicas, faqPage(faq)]}
 >
   <section class="lp-hero bg-grid">
     <div class="blob-1" style="top:-200px;left:-250px;"></div>
@@ -198,7 +201,7 @@ const faq = [
     </div>
   </section>
 
-  <QuemFaz texto="Programo desde 2012 e hoje trabalho com IA generativa em produção. Para clínicas, desenho o assistente junto com a recepção: ele responde o que a clínica aprovou, segue regras de segurança e passa para a equipe tudo o que precisa de gente." />
+  <QuemFaz texto="Programo desde 2012 e hoje trabalho com IA generativa em produção. Para clínicas, desenho o assistente junto com a recepção: ele responde o que a clínica aprovou, segue regras de segurança e passa para a equipe tudo o que precisa de gente." credenciais={CREDENCIAIS_NEGOCIO} />
 
   <section class="lp-section">
     <div class="lp-wrap lp-faq-wrap">
@@ -215,6 +218,14 @@ const faq = [
           </details>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="lp-section" style="padding-top:0;padding-bottom:0;">
+    <div class="lp-wrap">
+      <p class="lp-sub-sm fade-up" style="margin:0;">
+        Conhece uma clínica que precisa disso? <a href="/indique/" class="lp-card-link">Indique e ganhe R$ 300 por clínica que fechar →</a>
+      </p>
     </div>
   </section>
 

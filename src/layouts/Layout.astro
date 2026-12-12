@@ -11,6 +11,8 @@ interface Props {
   schema?: object[];
   /** "article" nas páginas de artigo; o resto é "website". */
   ogType?: "website" | "article";
+  /** Página que não deve aparecer em buscadores (ex.: programa de indicação). */
+  noindex?: boolean;
 }
 
 const {
@@ -19,6 +21,7 @@ const {
   canonical,
   schema = [],
   ogType = "website",
+  noindex = false,
 } = Astro.props;
 const pageUrl = canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
 ---
@@ -28,6 +31,7 @@ const pageUrl = canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.sit
   <head>
     <!-- Marca que o JS rodou: sem ele, as seções com animação ficam visíveis (ver .fade-up em global.css). -->
     <script is:inline>document.documentElement.classList.add("js");</script>
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
@@ -44,6 +48,7 @@ const pageUrl = canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.sit
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Artigos de Alexandre Campos" href="/rss.xml" />
     <title>{title}</title>
     {pageUrl && <link rel="canonical" href={pageUrl} />}
     <script type="application/ld+json" set:html={jsonLd(schema)} />
@@ -64,7 +69,7 @@ const pageUrl = canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.sit
     <!-- Fonts: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Font Awesome (brand icons for Stack) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />

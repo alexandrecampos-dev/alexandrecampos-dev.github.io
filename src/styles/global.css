@@ -206,7 +206,7 @@
 .terminal-output-key { color: #67e8f9; }
 .terminal-output-val { color: #a5b4fc; }
 .terminal-output-str { color: #86efac; }
-.terminal-comment  { color: #353550; }
+.terminal-comment  { color: #8a8ab4; }
 @keyframes blink-cursor {
   0%, 100% { opacity: 1; } 50% { opacity: 0; }
 }

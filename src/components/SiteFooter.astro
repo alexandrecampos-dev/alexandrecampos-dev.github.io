@@ -14,12 +14,12 @@ import { solucoes } from "../data/solucoes";
       {solucoes.map(s => <a href={s.href}>{s.label}</a>)}
     </div>
     <div class="site-footer-col">
-      <h4>Portfólio</h4>
+      <h4>Conteúdo</h4>
       <a href="/artigos/">Artigos</a>
       <a href="/#sobre">Sobre</a>
       <a href="/#projetos">Código aberto</a>
       <a href="/palestras/">Palestras</a>
-      <a href="/indique/"><i class="fa-solid fa-coins"></i> Indique uma clínica</a>
+      <a href="/privacidade/">Privacidade</a>
     </div>
     <div class="site-footer-col">
       <h4>Contato</h4>
@@ -35,7 +35,7 @@ import { solucoes } from "../data/solucoes";
 <style>
   .site-footer {
     position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 3.5rem 2rem 1.5rem; color: #6868a0;
+    padding: 3.5rem 2rem 1.5rem; color: #8a8ab4;
   }
   .site-footer-inner {
     max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2rem;
@@ -52,7 +52,7 @@ import { solucoes } from "../data/solucoes";
   .site-footer-logo span { color: #c8cde8; }
   .site-footer-base {
     max-width: 72rem; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.05);
-    font-family: var(--mono); font-size: .74rem; color: #3a3a58; text-align: center;
+    font-family: var(--mono); font-size: .74rem; color: #8a8ab4; text-align: center;
   }
   @media (max-width: 860px) { .site-footer-inner { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 480px) { .site-footer { padding: 2.5rem 1.25rem 1.25rem; } .site-footer-inner { grid-template-columns: 1fr; } }

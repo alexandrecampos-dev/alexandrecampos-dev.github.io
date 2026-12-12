@@ -15,14 +15,15 @@ interface Props {
   semOutrasSolucoes?: boolean;
   /** Blocos schema.org extras (serviço, FAQ). */
   schema?: object[];
+  noindex?: boolean;
 }
 
-const { title, description, ctaMensagem, semOutrasSolucoes = false, schema = [] } = Astro.props;
+const { title, description, ctaMensagem, semOutrasSolucoes = false, schema = [], noindex = false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const outras = solucoes.filter(s => s.href !== Astro.url.pathname);
 ---
 
-<Layout title={title} description={description} canonical={canonical} schema={schema}>
+<Layout title={title} description={description} canonical={canonical} schema={schema} noindex={noindex}>
   <SiteNav ctaMensagem={ctaMensagem} />
 
   <main style="padding-top: 3.5rem;">

@@ -51,7 +51,7 @@
 
 .lp-card { padding: 1.5rem; display: flex; flex-direction: column; gap: .7rem; }
 .lp-card h3 { font-size: 1rem; font-weight: 700; color: #e2e8f0; }
-.lp-card p { font-size: .86rem; line-height: 1.75; color: #7070a0; }
+.lp-card p { font-size: .86rem; line-height: 1.75; color: #8a8ab4; }
 .lp-icon {
   width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
   background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.25);
@@ -67,7 +67,7 @@
 .lp-segs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem 2rem; }
 .lp-seg { display: flex; gap: .9rem; align-items: flex-start; }
 .lp-seg h3 { font-size: .95rem; font-weight: 700; color: #d0d4f0; margin-bottom: .3rem; }
-.lp-seg p { font-size: .86rem; line-height: 1.7; color: #7070a0; }
+.lp-seg p { font-size: .86rem; line-height: 1.7; color: #8a8ab4; }
 
 .lp-steps {
   list-style: none; padding: 0;
@@ -81,7 +81,7 @@
 }
 .lp-step-n { font-family: var(--mono); font-size: .78rem; color: #67e8f9; font-weight: 600; }
 .lp-steps h3 { font-size: 1rem; font-weight: 700; color: #e2e8f0; margin: .4rem 0 .45rem; }
-.lp-steps p { font-size: .86rem; line-height: 1.7; color: #7070a0; }
+.lp-steps p { font-size: .86rem; line-height: 1.7; color: #8a8ab4; }
 
 .lp-about { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: center; }
 .lp-photo {
@@ -188,7 +188,7 @@
 }
 .lp-demo h3 { font-size: 1.2rem; font-weight: 800; color: #e2e8f0; margin-bottom: .4rem; }
 .lp-demo p { color: #8c8cb4; font-size: .92rem; line-height: 1.7; }
-.lp-demo-nota { margin: .9rem 0 1.4rem; font-size: .86rem !important; color: #7070a0 !important; }
+.lp-demo-nota { margin: .9rem 0 1.4rem; font-size: .86rem !important; color: #8a8ab4 !important; }
 .lp-demo-video {
   width: 300px; aspect-ratio: 9 / 16; height: auto; border-radius: 22px; background: #0a0a0f;
   border: 1px solid rgba(99,102,241,0.35); box-shadow: 0 0 40px rgba(99,102,241,0.18), 0 20px 50px rgba(0,0,0,0.5);
@@ -198,7 +198,7 @@
 .lp-portas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
 .lp-porta { padding: 1.5rem; text-decoration: none; display: flex; flex-direction: column; gap: .5rem; }
 .lp-porta h3 { font-size: 1rem; font-weight: 700; color: #e2e8f0; }
-.lp-porta p { font-size: .86rem; line-height: 1.7; color: #7070a0; }
+.lp-porta p { font-size: .86rem; line-height: 1.7; color: #8a8ab4; }
 
 @media (max-width: 1100px) {
   .lp-grid-3 { grid-template-columns: 1fr; }
@@ -227,7 +227,7 @@
 .lp-prova-bot h3 { font-size: 1.1rem; font-weight: 800; color: #e2e8f0; margin-bottom: .5rem; }
 .lp-prova-bot > p { font-size: .92rem; line-height: 1.75; color: #8c8cb4; margin-bottom: 1.1rem; }
 .lp-prova-links { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1.3rem !important; margin-bottom: .6rem !important; }
-.lp-prova-nota { font-size: .8rem !important; color: #6a6a95 !important; margin: 0 !important; }
+.lp-prova-nota { font-size: .8rem !important; color: #8a8ab4 !important; margin: 0 !important; }
 .lp-call { list-style: none; counter-reset: passo; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .9rem; max-width: 44rem; }
 .lp-call li { counter-increment: passo; position: relative; padding-left: 2.6rem; font-size: .98rem; line-height: 1.7; color: #c8cde8; }
 .lp-call li::before {

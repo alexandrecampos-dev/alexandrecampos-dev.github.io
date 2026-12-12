@@ -2,12 +2,14 @@
 interface Props {
   /** Parágrafo de apresentação, ajustado ao público da página. */
   texto: string;
+  /** Lista curta abaixo do texto. Sem ela, vale a lista técnica (para CTOs). */
+  credenciais?: string[];
 }
 
-const { texto } = Astro.props;
+const { texto, credenciais: credenciaisProp } = Astro.props;
 
 // Credenciais que podem aparecer em público. Nada de nome, número ou projeto de empregador.
-const credenciais = [
+const credenciaisTecnicas = [
   "IA em produção: agentes, RAG, MCP e cobrança por consumo de tokens",
   "C# e .NET desde 2012",
   "Código aberto: dotnet-rag-documents e dotnet-mcp-library",
@@ -25,7 +27,7 @@ const credenciais = [
       <p class="lp-about-role">Arquiteto de IA · Engenheiro .NET Sênior · Campo Grande/MS</p>
       <p class="lp-about-p">{texto}</p>
       <ul class="lp-credenciais">
-        {credenciais.map(c => <li>{c}</li>)}
+        {(credenciaisProp ?? credenciaisTecnicas).map(c => <li>{c}</li>)}
       </ul>
       <div class="lp-about-links">
         <a href="https://www.linkedin.com/in/alexandre-campos-3725b18b/" target="_blank" rel="noopener" class="lp-card-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>

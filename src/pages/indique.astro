@@ -23,7 +23,7 @@ const sinais = [
 const passos = [
   { t: "Você encaminha", d: "Manda a mensagem pronta (ou o vídeo) para alguém que decide na clínica: dono, gerente ou coordenação." },
   { t: "A clínica topa conversar", d: "Com a clínica avisada, você me passa o contato, ou passa o meu para ela. Eu cuido do resto: demonstração, teste gratuito e proposta." },
-  { t: "Fechou, você recebe", d: `${VALOR} por Pix, em até 5 dias depois do primeiro pagamento da clínica. Sem limite de indicações.` },
+  { t: "Fechou, você recebe", d: `${VALOR} por Pix, em até 5 dias úteis depois do primeiro pagamento da clínica. Sem limite de indicações.` },
 ];
 
 const faq = [
@@ -38,6 +38,7 @@ const faq = [
 
 <LandingLayout
   title="Indique uma clínica e ganhe R$ 300 | Alexandre Campos"
+  noindex
   description="Programa de indicação: apresente o assistente de IA para uma clínica de Campo Grande e ganhe R$ 300 por clínica que fechar. Sem precisar entender de tecnologia."
   ctaMensagem={ctaMsg}
   semOutrasSolucoes
@@ -128,7 +129,7 @@ const faq = [
       </ol>
       <div class="lp-preco fade-up">
         <p>
-          <strong>{VALOR} por clínica que fechar</strong>, pagos por Pix em até 5 dias depois do primeiro pagamento da clínica.
+          <strong>{VALOR} por clínica que fechar</strong>, pagos por Pix em até 5 dias úteis depois do primeiro pagamento da clínica.
           <small>A clínica sempre sabe quem a apresentou. Vale para clínicas e consultórios de qualquer especialidade.</small>
         </p>
         <a href={whatsappUrl(ctaMsg)} target="_blank" rel="noopener" class="lp-btn">

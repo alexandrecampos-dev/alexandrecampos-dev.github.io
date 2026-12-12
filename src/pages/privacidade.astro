@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { EMAIL } from "../data/contact";
+---
+
+<Layout
+  title="Privacidade | Alexandre Campos"
+  description="Como este site trata os seus dados: sem cadastro nem formulário; contatos por WhatsApp e e-mail usados só para responder."
+  canonical="https://alexandrecamposia.com.br/privacidade/"
+>
+  <SiteNav />
+  <main style="padding:7rem 2rem 5rem;max-width:46rem;margin:0 auto;">
+    <p class="section-label">Privacidade</p>
+    <h1 style="font-size:2.2rem;font-weight:800;color:#e2e8f0;letter-spacing:-.03em;margin-bottom:1.5rem;">Como trato os seus dados</h1>
+    <div class="privacidade">
+      <p>
+        Este site não tem cadastro nem formulário. Se você me chamar pelo WhatsApp ou por e-mail, uso o seu nome, o seu
+        contato e o que você escrever apenas para responder e, se for o caso, enviar uma proposta. Não vendo nem
+        compartilho esses dados.
+      </p>
+      <p>
+        Para exibir fontes e ícones, as páginas carregam arquivos do Google Fonts e do cdnjs, que recebem o endereço IP de
+        quem visita, como em qualquer site que usa esses serviços.
+      </p>
+      <p>
+        Para pedir a exclusão dos seus dados, escreva para <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+      </p>
+      <p>Responsável: Alexandre Campos, Campo Grande/MS.</p>
+    </div>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .privacidade p { color: #a5a5cc; font-size: .98rem; line-height: 1.85; margin-bottom: 1.1rem; }
+  .privacidade a { color: #a5b4fc; }
+</style>

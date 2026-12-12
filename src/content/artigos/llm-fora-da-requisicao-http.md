@@ -1,5 +1,5 @@
 ---
-titulo: "Seu LLM não cabe numa requisição HTTP"
+titulo: "Timeout em chamada de LLM: por que tirar o modelo da requisição HTTP"
 resumo: "Por que a chamada ao modelo precisa sair da requisição: o corte de cerca de 100 segundos na borda, o clique duplo que cobra em dobro e as três decisões que resolvem (fila de jobs, idempotência e checkpoint)."
 publicado: 2026-12-12
 tags: ["IA em produção", "Arquitetura", "PostgreSQL", "Custo de LLM"]
