@@ -42,8 +42,8 @@ const ofertas = [
   { icon: "fa-solid fa-magnifying-glass", t: "RAG corporativo com governança", d: "Busca em linguagem natural sobre documentos e bases internas, com fonte citada, controle de acesso por usuário e avaliação de qualidade das respostas." },
   { icon: "fa-solid fa-plug", t: "Servidores MCP para os seus sistemas", d: "Seu ERP, CRM ou API exposto como ferramentas tipadas para Claude, Copilot e agentes, em .NET, com autenticação e auditoria." },
   { icon: "fa-solid fa-diagram-project", t: "Agentes com ferramentas e guardrails", d: "Tool calling com as regras no código e não no prompt, guardrails de entrada e saída, limites de custo e humano no controle." },
-  { icon: "fa-solid fa-user-shield", t: "Auditoria de apps de IA", d: "Prompt injection, vazamento de dados, alucinação e custo: diagnóstico, correções e uma suíte de avaliação automatizada para não regredir." },
-  { icon: "fa-solid fa-cubes", t: "IA dentro do seu produto .NET", d: "Microsoft.Extensions.AI com provedor trocável (OpenAI, Azure OpenAI, Anthropic, Groq, xAI, Ollama), observabilidade e testes sem rede." },
+  { icon: "fa-solid fa-user-shield", t: "Auditoria e governança de IA", d: "Revisão do que já está em produção: prompt injection, vazamento de dados, alucinação e custo, com base no OWASP Top 10 para LLM. Vocês saem com ficha de risco por sistema, registro de incidentes e política de uso (NIST AI RMF, LGPD), mais uma suíte de avaliação para não regredir." },
+  { icon: "fa-solid fa-cubes", t: "IA dentro do seu produto .NET", d: "Microsoft.Extensions.AI e Agent Framework no código de vocês: mais de um provedor de LLM com fallback, custo e cota de tokens por cliente, observabilidade com OpenTelemetry e testes sem rede. Trocar de modelo vira configuração, não reescrita." },
   { icon: "fa-solid fa-chalkboard-user", t: "Treinamento e mentoria do time", d: "Workshop prático e acompanhamento para o seu time construir com IA do jeito certo, a partir do código de vocês." },
 ];
 
@@ -111,7 +111,7 @@ const faqSchema = {
   mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
-const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgvector", "PostgreSQL", "Azure OpenAI", "OpenAI", "Anthropic", "Groq", "Ollama", "Python", "FastAPI", "Angular", "Docker", "Azure", "AWS", "OpenTelemetry"];
+const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Framework", "MCP", "RAG", "pgvector", "PostgreSQL", "Azure OpenAI", "OpenAI", "Anthropic", "Gemini", "Groq", "Ollama", "Python", "FastAPI", "Angular", "Docker", "Azure", "AWS", "OpenTelemetry", "Grafana"];
 ---
 
 <LandingLayout
