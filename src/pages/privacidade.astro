@@ -3,11 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { EMAIL } from "../data/contact";
+import { EMPRESA } from "../data/empresa";
 ---
 
 <Layout
   title="Privacidade | Alexandre Campos"
-  description="Como este site trata os seus dados: sem cadastro nem formulário; contatos por WhatsApp e e-mail usados só para responder."
+  description="Como este site trata os seus dados, conforme a LGPD: sem cadastro, formulário ou cookies de rastreamento; contatos por WhatsApp e e-mail usados só para responder."
   canonical="https://alexandrecamposia.com.br/privacidade/"
 >
   <SiteNav />
@@ -15,19 +16,48 @@ import { EMAIL } from "../data/contact";
     <p class="section-label">Privacidade</p>
     <h1 style="font-size:2.2rem;font-weight:800;color:#e2e8f0;letter-spacing:-.03em;margin-bottom:1.5rem;">Como trato os seus dados</h1>
     <div class="privacidade">
-      <p>
-        Este site não tem cadastro nem formulário. Se você me chamar pelo WhatsApp ou por e-mail, uso o seu nome, o seu
-        contato e o que você escrever apenas para responder e, se for o caso, enviar uma proposta. Não vendo nem
-        compartilho esses dados.
+      <p class="privacidade-resumo">
+        Resumo: este site não tem cadastro, formulário nem cookies de rastreamento. Os únicos dados que recebo são os
+        que você mesmo me manda pelo WhatsApp ou por e-mail, e eles servem só para responder e, se for o caso, preparar
+        uma proposta.
       </p>
+
+      <h2>Quem é o responsável</h2>
+      <p>{EMPRESA.nome} (CNPJ {EMPRESA.cnpj}), Campo Grande/MS. Responsável pelos dados: Alexandre Campos.</p>
+
+      <h2>Que dados recebo</h2>
       <p>
-        Para exibir fontes e ícones, as páginas carregam arquivos do Google Fonts e do cdnjs, que recebem o endereço IP de
-        quem visita, como em qualquer site que usa esses serviços.
+        Nome, telefone ou e-mail e o que você escrever na conversa, quando você entra em contato. Navegar pelo site não
+        gera cadastro.
       </p>
+
+      <h2>Para que uso</h2>
       <p>
-        Para pedir a exclusão dos seus dados, escreva para <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        Para responder, entender o seu caso e, se você pedir, enviar proposta e contrato. A base legal é o seu pedido
+        de contato e a negociação de um possível contrato (LGPD, art. 7º, V). Não vendo, não alugo e não uso os seus
+        dados para propaganda.
       </p>
-      <p>Responsável: Alexandre Campos, Campo Grande/MS.</p>
+
+      <h2>Quem mais participa</h2>
+      <p>
+        A conversa passa pelos serviços que você escolheu usar: WhatsApp (Meta) ou e-mail (Google). O site é hospedado
+        no GitHub Pages e carrega fontes do Google Fonts e ícones do cdnjs. Esses serviços recebem o endereço IP de
+        quem visita, como em qualquer site que os usa.
+      </p>
+
+      <h2>Por quanto tempo</h2>
+      <p>
+        Enquanto a conversa ou o contrato estiverem ativos. Se houver contrato, guardo o que a lei fiscal exige pelo
+        prazo que ela exige. Fora isso, apago quando você pedir.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode pedir para ver, corrigir ou apagar os seus dados, ou saber com quem eles foram compartilhados (LGPD,
+        art. 18). Escreva para <a href={`mailto:${EMAIL}`}>{EMAIL}</a> e eu respondo em até 15 dias.
+      </p>
+
+      <p class="privacidade-data">Atualizado em 12/12/2026.</p>
     </div>
   </main>
   <SiteFooter />
@@ -36,4 +66,7 @@ import { EMAIL } from "../data/contact";
 <style>
   .privacidade p { color: #a5a5cc; font-size: .98rem; line-height: 1.85; margin-bottom: 1.1rem; }
   .privacidade a { color: #a5b4fc; }
+  .privacidade h2 { font-size: 1.1rem; font-weight: 800; color: #e2e8f0; margin: 2rem 0 .6rem; }
+  .privacidade-resumo { padding: 1rem 1.2rem; border-radius: 12px; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.3); color: #c8cde8 !important; }
+  .privacidade-data { font-size: .85rem !important; color: #8a8ab4 !important; margin-top: 2rem; }
 </style>

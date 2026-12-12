@@ -66,12 +66,16 @@ const oferta = (name: string, description: string, price: object) => ({
   priceCurrency: "BRL",
   priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", ...price },
   availability: "https://schema.org/InStock",
+  // Validade dos preços publicados: atualizar junto com as páginas e o llms.txt.
+  priceValidUntil: "2027-03-31",
 });
 
 export const servicoEngenhariaIA = {
   "@type": "ProfessionalService",
   "@id": SERVICE_ID,
   name: "Alexandre Campos · Engenharia e arquitetura de IA",
+  legalName: "AGIL GESTAO DE PROJETOS TECNOLOGIA CONSULTORIA E TREINAMENTOS LTDA",
+  taxID: "34.029.564/0001-79",
   description:
     "Consultoria de arquitetura e engenharia de IA para software houses, SaaS e times de TI: diagnóstico de IA, prova de conceito até a produção e arquiteto de IA mensal. RAG com fonte citada, agentes com guardrails, servidores MCP em .NET, avaliação automatizada e custo de LLM sob controle.",
   url: `${SITE}/engenharia-de-ia/`,

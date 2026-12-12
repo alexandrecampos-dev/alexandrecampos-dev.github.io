@@ -79,7 +79,7 @@ const formatos = [
     extra: "Ou 20 h por mês por R$ 5.000.",
     cta: "Quero um arquiteto de IA no time",
     msg: "Olá, Alexandre! Sou [cargo] na [empresa]. Quero conversar sobre o Arquiteto de IA mensal. Nosso produto é em [stack] e o desafio hoje é: ",
-    itens: ["Revisão de arquitetura e dos PRs de IA", "Call semanal com o time", "Apoio em incidentes de IA", "Decisões de modelo, provedor e custo", "Sem fidelidade: aviso de 30 dias"] },
+    itens: ["Revisão de arquitetura e dos PRs de IA", "Call semanal com o time", "Apoio em incidentes de IA", "Decisões de modelo, provedor e custo", "Resposta em até 1 dia útil; reuniões em horário combinado", "Horas não usadas não acumulam", "Não inclui desenvolver funcionalidades: isso é escopo de PoC", "Sem fidelidade: aviso de 30 dias"] },
   { tag: "Projeto fechado", nome: "Prova de conceito até a produção", valor: "a partir de R$ 11.000", nota: "proposta por escopo", destaque: false,
     extra: "",
     cta: "Pedir proposta de PoC",
@@ -88,7 +88,7 @@ const formatos = [
 ];
 const faq = [
   { q: "Quanto custa uma consultoria de IA para o meu produto?",
-    a: "O Diagnóstico de IA custa R$ 4.800, com preço fechado e entrega em até 2 semanas. O acompanhamento mensal como arquiteto de IA custa R$ 2.800 por 10 horas ou R$ 5.000 por 20 horas. Uma prova de conceito levada até a produção começa em R$ 11.000, com proposta fechada por escopo. O valor do Diagnóstico é abatido da prova de conceito se ela for contratada em até 60 dias." },
+    a: "O Diagnóstico de IA custa R$ 4.800, com preço fechado e entrega em até 2 semanas. O acompanhamento mensal como arquiteto de IA custa R$ 2.800 por 10 horas ou R$ 5.000 por 20 horas. Uma prova de conceito levada até a produção começa em R$ 11.000, com proposta fechada por escopo. O valor do Diagnóstico é abatido da prova de conceito se ela for contratada em até 60 dias. Valores de dezembro de 2026, para pessoa jurídica, com nota fiscal, válidos para propostas enviadas até 31/03/2027." },
   { q: "Não temos verba para contratar um engenheiro de IA. Faz sentido?",
     a: "É para esse caso que existe o formato mensal: por R$ 2.800 o time de vocês tem um arquiteto de IA sênior revisando a arquitetura e os PRs, com call semanal, por uma fração do custo de uma contratação. Quando a IA crescer a ponto de pedir alguém dedicado, eu ajudo a definir a vaga e a entrevistar." },
   { q: "Precisa ser .NET?",
@@ -104,7 +104,7 @@ const faq = [
   { q: "Onde eu vejo o seu trabalho antes de contratar?",
     a: "Em três lugares: dois repositórios abertos no GitHub (RAG e MCP em .NET), um assistente de IA próprio rodando 24 horas, com vídeo e código que mostro em call, e os artigos técnicos. Em produção, dentro de empresas, já estruturei uma área de IA do zero, criei um gateway com mais de um provedor de LLM e cobrança por consumo de tokens por cliente, levei agentes com RAG e guardrails do spike à produção e implantei governança com base no NIST AI RMF e no OWASP Top 10 para LLM. Esses trabalhos estão sob confidencialidade, por isso não cito nomes nem números, e o seu projeto terá o mesmo tratamento. Para começar com pouco risco: call de 30 minutos sem custo e Diagnóstico com preço fechado." },
   { q: "Tem contrato e nota fiscal?",
-    a: "Sim. Todo trabalho tem proposta e contrato por escrito, acordo de confidencialidade quando a empresa pedir e nota fiscal de serviço emitida por pessoa jurídica." },
+    a: "Sim. Todo trabalho tem proposta e contrato por escrito, acordo de confidencialidade quando a empresa pedir e nota fiscal de serviço emitida pela Ágil Gestão de Projetos & Tecnologia (CNPJ 34.029.564/0001-79)." },
 ];
 const faqSchema = {
   "@type": "FAQPage",
@@ -139,7 +139,7 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
         </a>
         <a href="#precos" class="lp-btn-ghost">Ver formatos e preços</a>
       </div>
-      <p class="lp-hero-nota animate-fade-in animate-delay-4">Você fala direto comigo, sem vendedor.</p>
+      <p class="lp-hero-nota animate-fade-in animate-delay-4">Você fala direto comigo, sem vendedor. Respondo pelo WhatsApp em até 1 dia útil e combinamos o horário da call.</p>
       <ul class="lp-trust animate-fade-in animate-delay-4">
         {trust.map(t => <li><i class={t.icon}></i>{t.text}</li>)}
       </ul>
@@ -190,7 +190,7 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
         <ul class="lp-lista">{baixoRisco.map(r => <li>{r}</li>)}</ul>
       </div>
       <p class="lp-aviso fade-up">
-        Valores para pessoa jurídica, com nota fiscal. Se não houver um caso de IA que se pague no
+        Valores para pessoa jurídica, com nota fiscal, válidos para propostas enviadas até 31/03/2027. Se não houver um caso de IA que se pague no
         seu produto, eu digo na call.
       </p>
     </div>

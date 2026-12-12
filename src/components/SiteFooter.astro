@@ -1,6 +1,7 @@
 ---
 import { EMAIL, PHONE_DISPLAY, whatsappUrl } from "../data/contact";
 import { solucoes } from "../data/solucoes";
+import { EMPRESA } from "../data/empresa";
 ---
 
 <footer class="site-footer">
@@ -29,7 +30,7 @@ import { solucoes } from "../data/solucoes";
       <a href="https://github.com/alexandrecampos-dev" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
     </div>
   </div>
-  <p class="site-footer-base">Alexandre Campos &copy; {new Date().getFullYear()} · alexandrecamposia.com.br</p>
+  <p class="site-footer-base">Alexandre Campos &copy; {new Date().getFullYear()} · {EMPRESA.nome} · CNPJ {EMPRESA.cnpj} · alexandrecamposia.com.br</p>
 </footer>
 
 <style>
