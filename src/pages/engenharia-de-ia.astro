@@ -10,7 +10,7 @@ const ctaMsg = "Olá, Alexandre! Sou de um time de tecnologia e quero agendar um
 const trust = [
   { icon: "fa-solid fa-code", text: ".NET desde 2012" },
   { icon: "fa-brands fa-github", text: "Código aberto no GitHub" },
-  { icon: "fa-solid fa-vial-circle-check", text: "Entrega com testes e avaliação" },
+  { icon: "fa-solid fa-server", text: "Agentes, RAG e MCP já em produção" },
   { icon: "fa-solid fa-file-signature", text: "Contrato, NDA e nota fiscal" },
 ];
 
@@ -40,7 +40,7 @@ const call = [
 
 const ofertas = [
   { icon: "fa-solid fa-magnifying-glass", t: "RAG corporativo com governança", d: "Busca em linguagem natural sobre documentos e bases internas, com fonte citada, controle de acesso por usuário e avaliação de qualidade das respostas." },
-  { icon: "fa-solid fa-plug", t: "Servidores MCP para os seus sistemas", d: "Seu ERP, CRM ou API exposto como ferramentas tipadas para Claude, Copilot e agentes, em .NET, com autenticação e auditoria." },
+  { icon: "fa-solid fa-plug", t: "Servidores MCP para os seus sistemas", d: "Seu ERP, CRM ou API exposto como ferramentas tipadas para Claude, Copilot e agentes, em .NET, com OAuth2, auditoria por chamada e limite diário de custo." },
   { icon: "fa-solid fa-diagram-project", t: "Agentes com ferramentas e guardrails", d: "Tool calling com as regras no código e não no prompt, guardrails de entrada e saída, limites de custo e humano no controle." },
   { icon: "fa-solid fa-user-shield", t: "Auditoria e governança de IA", d: "Revisão do que já está em produção: prompt injection, vazamento de dados, alucinação e custo, com base no OWASP Top 10 para LLM. Vocês saem com ficha de risco por sistema, registro de incidentes e política de uso (NIST AI RMF, LGPD), mais uma suíte de avaliação para não regredir." },
   { icon: "fa-solid fa-cubes", t: "IA dentro do seu produto .NET", d: "Microsoft.Extensions.AI e Agent Framework no código de vocês: mais de um provedor de LLM com fallback, custo e cota de tokens por cliente, observabilidade com OpenTelemetry e testes sem rede. Trocar de modelo vira configuração, não reescrita." },
@@ -102,7 +102,7 @@ const faq = [
   { q: "Atende remoto? Em qual idioma?",
     a: "Sim, remoto, para empresas de todo o Brasil, com reuniões em português. Trabalho no repositório e nas ferramentas de vocês, com combinados de horário por escrito." },
   { q: "Tem cases ou clientes de referência?",
-    a: "O que construí com IA em produção foi feito dentro de empresas e está sob confidencialidade, então não publico nomes nem números. O seu projeto terá o mesmo tratamento. O que dá para verificar antes de contratar: dois repositórios abertos no GitHub, um assistente de IA próprio rodando 24 horas, com vídeo e código que mostro em call, e os artigos técnicos. E o começo é de baixo risco: call de 30 minutos sem custo e Diagnóstico com preço fechado." },
+    a: "Não publico nomes nem números: o que construí com IA em produção foi feito dentro de empresas e está sob confidencialidade. O seu projeto terá o mesmo tratamento. O que posso dizer é o que já fiz: estruturei uma área de IA do zero, criei um gateway com mais de um provedor de LLM e cobrança por consumo de tokens por cliente, levei agentes com RAG e guardrails do spike à produção com decisão de seguir ou parar por métricas, e implantei governança com base no NIST AI RMF e no OWASP Top 10 para LLM. O que dá para verificar antes de contratar: dois repositórios abertos no GitHub, um assistente de IA próprio rodando 24 horas, com vídeo e código que mostro em call, e os artigos técnicos. E o começo é de baixo risco: call de 30 minutos sem custo e Diagnóstico com preço fechado." },
   { q: "Tem contrato e nota fiscal?",
     a: "Sim. Todo trabalho tem proposta e contrato por escrito, acordo de confidencialidade quando a empresa pedir e nota fiscal de serviço emitida por pessoa jurídica." },
 ];
@@ -310,7 +310,7 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "Microsoft Agent Fr
     </div>
   </section>
 
-  <QuemFaz texto="Programo desde 2012 em C# e .NET, do .NET Framework ao .NET 10, e hoje trabalho com IA generativa em produção: agentes, RAG, servidores MCP e integração de LLMs a sistemas de empresas. Uso Clean Architecture, DDD e TDD, e trato prompt e avaliação como código: versionado, testado e revisado." />
+  <QuemFaz texto="Programo em C# e .NET desde 2012 e trabalho com IA generativa em produção. Já estruturei uma área de IA do zero e levei à produção o que ofereço aqui: gateway com mais de um provedor de LLM e fallback, cobrança por consumo de tokens por cliente, agentes com RAG e guardrails em camadas, servidor MCP em .NET com OAuth2 e auditoria por chamada, e avaliação como portão obrigatório antes de mudar prompt ou modelo. Trato prompt e avaliação como código: versionado, testado e revisado." />
 
   <section class="lp-section">
     <div class="lp-wrap lp-faq-wrap">

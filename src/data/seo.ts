@@ -20,7 +20,7 @@ export const person = {
   alternateName: "Alexandre Rocha de Campos",
   jobTitle: "Arquiteto de IA e Engenheiro .NET Sênior",
   description:
-    "Arquiteto de IA e engenheiro .NET sênior. Leva agentes, RAG e servidores MCP do protótipo à produção, com testes, avaliação das respostas, custo de LLM medido e segurança (prompt injection, LGPD). Atende software houses e empresas de todo o Brasil, remoto, em português.",
+    "Arquiteto de IA e engenheiro .NET sênior. Leva agentes, RAG e servidores MCP do protótipo à produção, com testes, avaliação das respostas, custo de LLM medido e segurança (prompt injection, LGPD). Já estruturou uma área de IA do zero, com gateway multi-LLM, cobrança por consumo de tokens por cliente e governança de IA (NIST AI RMF, OWASP Top 10 para LLM). Atende software houses e empresas de todo o Brasil, remoto, em português.",
   url: `${SITE}/`,
   image: `${SITE}/photo-about.jpg`,
   email: `mailto:${EMAIL}`,
