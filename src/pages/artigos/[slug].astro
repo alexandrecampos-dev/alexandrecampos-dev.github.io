@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { SITE, OG_IMAGE } from "../../data/seo";
+import { whatsappUrl } from "../../data/contact";
+import "../../styles/landing.css";
+
+export async function getStaticPaths() {
+  const artigos = await getCollection("artigos", a => !a.data.rascunho);
+  return artigos.map(artigo => ({ params: { slug: artigo.id }, props: { artigo } }));
+}
+
+const { artigo } = Astro.props;
+const { Content } = await render(artigo);
+const url = `${SITE}/artigos/${artigo.id}/`;
+const dia = (d: Date) => d.toISOString().slice(0, 10);
+const dataLonga = artigo.data.publicado.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
+const cta = `Olá, Alexandre! Li o artigo "${artigo.data.titulo}" e quero conversar sobre IA no nosso produto.`;
+
+const schema = [{
+  "@type": "BlogPosting",
+  "@id": `${url}#artigo`,
+  headline: artigo.data.titulo,
+  description: artigo.data.resumo,
+  url,
+  mainEntityOfPage: url,
+  image: OG_IMAGE,
+  inLanguage: "pt-BR",
+  datePublished: dia(artigo.data.publicado),
+  dateModified: dia(artigo.data.atualizado ?? artigo.data.publicado),
+  keywords: artigo.data.tags.join(", "),
+  author: { "@id": `${SITE}/#alexandre` },
+  publisher: { "@id": `${SITE}/#alexandre` },
+  isPartOf: { "@id": `${SITE}/artigos/#blog` },
+}];
+---
+
+<Layout title={`${artigo.data.titulo} | Alexandre Campos`} description={artigo.data.resumo} schema={schema} ogType="article">
+  <SiteNav ctaMensagem={cta} />
+  <main style="padding-top: 3.5rem;">
+    <article class="artigo">
+      <header>
+        <a href="/artigos/" class="artigo-voltar">← Artigos</a>
+        <h1>{artigo.data.titulo}</h1>
+        <p class="artigo-meta">
+          Por <a href="/#sobre">Alexandre Campos</a>, arquiteto de IA ·
+          <time datetime={dia(artigo.data.publicado)}>{dataLonga}</time>
+        </p>
+      </header>
+      <div class="artigo-corpo">
+        <Content />
+      </div>
+      <aside class="artigo-autor card-gradient-border">
+        <p>
+          <strong>Alexandre Campos</strong> é arquiteto de IA e engenheiro .NET sênior em Campo Grande/MS. Ajuda
+          software houses a levar agentes, RAG e servidores MCP para produção, com avaliação e custo sob controle.
+        </p>
+        <div class="artigo-autor-ctas">
+          <a href="/engenharia-de-ia/" class="lp-btn-ghost">Como eu trabalho</a>
+          <a href={whatsappUrl(cta)} target="_blank" rel="noopener" class="lp-btn"><i class="fa-brands fa-whatsapp"></i> Conversar</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .artigo { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+  .artigo-voltar { font-family: var(--mono); font-size: .78rem; color: #818cf8; text-decoration: none; }
+  .artigo h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.2; color: #f1f5f9; margin: 1rem 0 .9rem; letter-spacing: -.015em; }
+  .artigo-meta { font-size: .86rem; color: #7c7ca8; margin-bottom: 2.5rem; }
+  .artigo-meta a { color: #a5b4fc; }
+  .artigo-corpo :global(p), .artigo-corpo :global(li) { font-size: 1.03rem; line-height: 1.85; color: #c8cde8; }
+  .artigo-corpo :global(p) { margin: 0 0 1.2rem; }
+  .artigo-corpo :global(h2) { font-size: 1.4rem; font-weight: 800; color: #e2e8f0; margin: 2.6rem 0 1rem; line-height: 1.3; }
+  .artigo-corpo :global(ul) { margin: 0 0 1.3rem 1.3rem; padding: 0; list-style: disc; display: flex; flex-direction: column; gap: .4rem; }
+  .artigo-corpo :global(li::marker) { color: #818cf8; }
+  .artigo-corpo :global(strong) { color: #fff; }
+  .artigo-corpo :global(a) { color: #67e8f9; }
+  .artigo-corpo :global(:not(pre) > code) { font-family: var(--mono); font-size: .88em; background: rgba(99,102,241,.14); color: #c7d2fe; padding: .1rem .35rem; border-radius: .3rem; }
+  .artigo-corpo :global(pre) { font-family: var(--mono); font-size: .84rem; line-height: 1.65; padding: 1.2rem 1.3rem; border-radius: .7rem; overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid rgba(255,255,255,.08); }
+  .artigo-autor { margin-top: 3.5rem; padding: 1.6rem; }
+  .artigo-autor p { font-size: .92rem; line-height: 1.75; color: #a5a5cc; }
+  .artigo-autor-ctas { display: flex; gap: .8rem; margin-top: 1.2rem; flex-wrap: wrap; }
+</style>

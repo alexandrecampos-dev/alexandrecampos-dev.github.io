@@ -1,0 +1,25 @@
+# Alexandre Campos · Arquiteto de IA e Engenheiro .NET Sênior
+
+> Arquiteto de IA e engenheiro .NET sênior em Campo Grande/MS, Brasil. Atende remoto, em português, software houses, SaaS e empresas de todo o Brasil. Leva agentes de IA, RAG e servidores MCP do protótipo à produção, com testes automatizados, avaliação das respostas, custo de LLM medido e segurança (prompt injection, LGPD). Programa em C# e .NET desde 2012.
+
+Contato: WhatsApp +55 67 98144-1716 · alexandrerocampos@gmail.com · https://alexandrecamposia.com.br/
+
+## Serviços
+
+- [Engenharia de IA para software houses e times de tecnologia](https://alexandrecamposia.com.br/engenharia-de-ia/): diagnóstico de IA (R$ 4.800, preço fechado, até 2 semanas), prova de conceito até a produção (a partir de R$ 11.000) e arquiteto de IA mensal (10 h por R$ 2.800 ou 20 h por R$ 5.000). RAG com fonte citada, agentes com guardrails, servidores MCP em .NET, Microsoft.Extensions.AI, avaliação automatizada e controle de custo por cliente.
+- [IA para empresas](https://alexandrecamposia.com.br/ia-para-empresas/): assistente de IA no WhatsApp e no Telegram, IA sobre os documentos da empresa e automação de processos, com escopo e preço fechados.
+- [Assistente de IA para clínicas](https://alexandrecamposia.com.br/clinicas/): atende pacientes 24 horas, agenda, confirma consultas e reduz faltas, para clínicas médicas, odontológicas, de estética, fisioterapia e psicologia.
+
+## Artigos
+
+- [Artigos técnicos sobre IA em produção](https://alexandrecamposia.com.br/artigos/): avaliação de LLM, custo, guardrails, RAG e MCP em .NET.
+
+## Código aberto
+
+- [dotnet-rag-documents](https://github.com/alexandrecampos-dev/dotnet-rag-documents): pipeline RAG em .NET com pgvector e respostas com fonte citada.
+- [dotnet-mcp-library](https://github.com/alexandrecampos-dev/dotnet-mcp-library): servidor MCP em .NET expondo um domínio como ferramentas tipadas.
+
+## Perfis
+
+- [LinkedIn](https://www.linkedin.com/in/alexandre-campos-3725b18b/)
+- [GitHub](https://github.com/alexandrecampos-dev)

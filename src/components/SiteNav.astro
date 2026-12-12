@@ -15,6 +15,7 @@ const solucaoAtual = solucoes.some(s => s.href === atual);
 // Na home os links são âncoras locais; nas outras páginas apontam para a home.
 const secao = (id: string) => (naHome ? `#${id}` : `/#${id}`);
 const links = [
+  { href: "/artigos/", label: "Artigos" },
   { href: secao("projetos"), label: "Projetos" },
   { href: secao("palestras"), label: "Palestras" },
   { href: secao("contato"), label: "Contato" },

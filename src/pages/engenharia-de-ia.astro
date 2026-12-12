@@ -3,6 +3,7 @@ import LandingLayout from "../components/landing/LandingLayout.astro";
 import QuemFaz from "../components/landing/QuemFaz.astro";
 import ChamadaFinal from "../components/landing/ChamadaFinal.astro";
 import { whatsappUrl } from "../data/contact";
+import { servicoEngenhariaIA } from "../data/seo";
 
 const ctaMsg = "Olá, Alexandre! Sou de um time de tecnologia e quero agendar uma call técnica de 30 min sobre IA.";
 
@@ -34,7 +35,7 @@ const provas = [
   "Microsoft.Extensions.AI com laço de ferramentas e provedor trocável por configuração",
   "Ferramentas ligadas à conversa: o modelo não consegue agir em nome de outro usuário",
   "Guardrails em 4 camadas, incluindo marcador canário contra vazamento do prompt",
-  "127 testes automatizados, inclusive do laço de ferramentas real com modelo roteirizado",
+  "Mais de 190 testes automatizados, inclusive do laço de ferramentas real com modelo roteirizado",
   "Tempo máximo por mensagem, filas ordenadas por conversa e desligamento sem perder mensagens",
 ];
 
@@ -43,19 +44,46 @@ const repositorios = [
   { nome: "dotnet-mcp-library", d: "Servidor MCP em .NET 9 expondo um domínio como ferramentas tipadas para o Claude.", url: "https://github.com/alexandrecampos-dev/dotnet-mcp-library" },
 ];
 
+// Preços: manter igual a src/data/seo.ts e ao folheto do kit de prospecção.
 const formatos = [
-  { t: "Projeto fechado", d: "Escopo, prazo e preço definidos. Ideal para PoC, MCP ou auditoria." },
-  { t: "Alocação no time", d: "Horas mensais dedicadas ao produto de vocês, trabalhando no repositório e nos rituais do time." },
-  { t: "Mentoria e treinamento", d: "Workshop de 4 a 8 h e sessões de acompanhamento." },
+  { tag: "Porta de entrada", nome: "Diagnóstico de IA", valor: "R$ 4.800", nota: "preço fechado · até 2 semanas", destaque: false,
+    itens: ["Conversa com o time e leitura da arquitetura e do código", "Casos de uso de IA priorizados, com custo estimado por chamada", "Riscos de segurança e LGPD", "Arquitetura recomendada e plano de prova de conceito", "Documento + call de apresentação"] },
+  { tag: "Recomendado", nome: "Arquiteto de IA mensal", valor: "R$ 2.800/mês", nota: "10 h por mês · 20 h por R$ 5.000", destaque: true,
+    itens: ["Revisão de arquitetura e dos PRs de IA", "Call semanal com o time", "Apoio em incidentes de IA", "Decisões de modelo, provedor e custo", "Sem fidelidade: aviso de 30 dias"] },
+  { tag: "Projeto fechado", nome: "Prova de conceito até a produção", valor: "a partir de R$ 11.000", nota: "proposta por escopo", destaque: false,
+    itens: ["Critério de sucesso combinado antes (qualidade, custo, latência)", "Código no repositório de vocês", "Testes automatizados e avaliação das respostas", "Observabilidade e documentação de arquitetura", "Transferência para o time"] },
 ];
+const faq = [
+  { q: "Quanto custa uma consultoria de IA para o meu produto?",
+    a: "O Diagnóstico de IA custa R$ 4.800, com preço fechado e entrega em até 2 semanas. O acompanhamento mensal como arquiteto de IA custa R$ 2.800 por 10 horas ou R$ 5.000 por 20 horas. Uma prova de conceito levada até a produção começa em R$ 11.000, com proposta fechada por escopo. O valor do Diagnóstico é abatido da prova de conceito se ela for contratada em até 60 dias." },
+  { q: "Não temos verba para contratar um engenheiro de IA. Faz sentido?",
+    a: "É para esse caso que existe o formato mensal: por R$ 2.800 o time de vocês tem um arquiteto de IA sênior revisando a arquitetura e os PRs, com call semanal, por uma fração do custo de uma contratação. Quando a IA crescer a ponto de pedir alguém dedicado, eu ajudo a definir a vaga e a entrevistar." },
+  { q: "Precisa ser .NET?",
+    a: "A minha especialidade é IA em C# e .NET (Microsoft.Extensions.AI, Agent Framework, MCP), e é onde entrego mais rápido. Para produtos em outras stacks, a camada de IA pode ser um serviço à parte, exposto por API ou MCP. Uso Python quando ele é a melhor ferramenta, por exemplo em avaliação." },
+  { q: "Como garantir que a IA não invente respostas?",
+    a: "Com engenharia, não com prompt: RAG com fonte citada obrigatória, um conjunto de perguntas reais com resposta esperada rodando a cada mudança de prompt ou de modelo, regras de negócio no código e guardrails de entrada e saída. A qualidade passa a ser medida, não percebida." },
+  { q: "E a LGPD e os dados dos nossos clientes?",
+    a: "A arquitetura isola os dados por cliente, define o que vai e o que não vai para o provedor de LLM, quanto tempo as conversas ficam guardadas e quem pode apagá-las. Os dados ficam na infraestrutura de vocês e o código no repositório de vocês." },
+  { q: "Quanto tempo até ter IA em produção?",
+    a: "O Diagnóstico sai em até 2 semanas. Uma prova de conceito com escopo curto costuma levar de 4 a 6 semanas até a produção, com critério de sucesso combinado antes. O prazo exato vai na proposta." },
+  { q: "Atende remoto? Em qual idioma?",
+    a: "Sim, remoto, para empresas de todo o Brasil, com reuniões em português. Trabalho no repositório e nas ferramentas de vocês, com combinados de horário por escrito." },
+  { q: "Tem contrato e nota fiscal?",
+    a: "Sim. Todo trabalho tem proposta e contrato por escrito, acordo de confidencialidade quando a empresa pedir e nota fiscal de serviço emitida por pessoa jurídica." },
+];
+const faqSchema = {
+  "@type": "FAQPage",
+  mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 
 const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgvector", "PostgreSQL", "Azure OpenAI", "OpenAI", "Anthropic", "Groq", "Ollama", "Python", "FastAPI", "Angular", "Docker", "Azure", "AWS", "OpenTelemetry"];
 ---
 
 <LandingLayout
-  title="Engenharia de IA para Times de Tecnologia: RAG, MCP e Agentes | Alexandre Campos"
-  description="RAG corporativo, servidores MCP em .NET, agentes com guardrails e auditoria de apps de IA para software houses, SaaS e times de TI. Entrega com testes e avaliação."
+  title="Arquiteto de IA para Software Houses: RAG, Agentes e MCP em .NET | Alexandre Campos"
+  description="Consultoria de arquitetura e engenharia de IA para software houses e SaaS, remota e em português: diagnóstico de IA (R$ 4.800), prova de conceito até a produção e arquiteto de IA mensal. RAG, agentes, MCP em .NET, avaliação e custo de LLM."
   ctaMensagem={ctaMsg}
+  schema={[servicoEngenhariaIA, faqSchema]}
 >
   <section class="lp-hero bg-grid">
     <div class="blob-1" style="top:-200px;left:-250px;"></div>
@@ -148,21 +176,30 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgve
     </div>
   </section>
 
-  <section class="lp-section">
+  <section id="precos" class="lp-section">
     <div class="lp-wrap">
       <div class="fade-up">
-        <p class="section-label">Formatos</p>
-        <h2 class="lp-h2">Como podemos trabalhar</h2>
+        <p class="section-label">Formatos e preços</p>
+        <h2 class="lp-h2">Três jeitos de trabalharmos juntos</h2>
         <div class="section-line"></div>
       </div>
       <div class="lp-grid-3">
         {formatos.map((f, i) => (
-          <div class="card-gradient-border fade-up lp-card" style={`transition-delay:${i * 0.08}s`}>
-            <h3>{f.t}</h3>
-            <p>{f.d}</p>
+          <div class:list={["card-gradient-border fade-up lp-plano", { destaque: f.destaque }]} style={`transition-delay:${i * 0.08}s`}>
+            <span class="lp-plano-tag">{f.tag}</span>
+            <h3>{f.nome}</h3>
+            <p class="lp-plano-valor">{f.valor}<small>{f.nota}</small></p>
+            <ul>{f.itens.map(item => <li>{item}</li>)}</ul>
+            <a href={whatsappUrl(`Olá, Alexandre! Quero conversar sobre o formato ${f.nome}.`)} target="_blank" rel="noopener" class="lp-card-link">
+              <i class="fa-brands fa-whatsapp"></i> Conversar sobre isso
+            </a>
           </div>
         ))}
       </div>
+      <p class="lp-aviso fade-up">
+        Valores para pessoa jurídica, com nota fiscal. Hora avulsa: R$ 280. A call técnica de 30 minutos é sem custo:
+        se não houver um caso de IA que se pague no seu produto, eu digo.
+      </p>
       <div class="lp-chips fade-up" style="margin-top:2rem;">
         {stack.map(s => <span>{s}</span>)}
       </div>
@@ -170,6 +207,24 @@ const stack = ["C#", ".NET 9/10", "Microsoft.Extensions.AI", "MCP", "RAG", "pgve
   </section>
 
   <QuemFaz texto="Programo desde 2012 em C# e .NET, do .NET Framework ao .NET 10, e hoje trabalho com IA generativa em produção: agentes, RAG, servidores MCP e integração de LLMs a sistemas enterprise. Uso Clean Architecture, DDD e TDD, e trato prompt e avaliação como código: versionado, testado e revisado." />
+
+  <section class="lp-section">
+    <div class="lp-wrap lp-faq-wrap">
+      <div class="fade-up">
+        <p class="section-label">Dúvidas</p>
+        <h2 class="lp-h2">Perguntas frequentes</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="lp-faq fade-up">
+        {faq.map(f => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <ChamadaFinal
     titulo="Vamos conversar sobre a IA do seu produto?"

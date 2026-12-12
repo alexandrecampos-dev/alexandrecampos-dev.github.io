@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { SITE } from "../../data/seo";
+import "../../styles/landing.css";
+
+const artigos = (await getCollection("artigos", a => !a.data.rascunho))
+  .sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime());
+const data = (d: Date) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
+
+const schema = [{
+  "@type": "Blog",
+  "@id": `${SITE}/artigos/#blog`,
+  name: "Artigos de Alexandre Campos sobre IA em produção",
+  url: `${SITE}/artigos/`,
+  inLanguage: "pt-BR",
+  author: { "@id": `${SITE}/#alexandre` },
+  blogPost: artigos.map(a => ({ "@type": "BlogPosting", headline: a.data.titulo, url: `${SITE}/artigos/${a.id}/`, datePublished: a.data.publicado.toISOString().slice(0, 10) })),
+}];
+---
+
+<Layout
+  title="Artigos sobre IA em produção: RAG, agentes, MCP e .NET | Alexandre Campos"
+  description="Artigos técnicos em português sobre levar IA para produção: avaliação de LLM, custo, guardrails, RAG e servidores MCP em .NET, por um arquiteto de IA."
+  schema={schema}
+>
+  <SiteNav ctaMensagem="Olá, Alexandre! Li um artigo seu e quero conversar sobre IA no nosso produto." />
+  <main style="padding-top: 3.5rem;">
+    <section class="lp-section" style="border-top:none;">
+      <div class="lp-wrap">
+        <p class="section-label">Artigos</p>
+        <h1 class="lp-h2">IA em produção, sem mágica</h1>
+        <div class="section-line"></div>
+        <p class="lp-sub-sm">
+          O que eu aprendo levando agentes, RAG e servidores MCP para produção: avaliação, custo, segurança e
+          arquitetura, com exemplos em .NET.
+        </p>
+        <ul class="artigos-lista">
+          {artigos.map(a => (
+            <li class="card-gradient-border">
+              <a href={`/artigos/${a.id}/`}>
+                <time datetime={a.data.publicado.toISOString().slice(0, 10)}>{data(a.data.publicado)}</time>
+                <h2>{a.data.titulo}</h2>
+                <p>{a.data.resumo}</p>
+                <span class="artigos-tags">{a.data.tags.join(" · ")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .artigos-lista { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-direction: column; gap: 1.1rem; }
+  .artigos-lista a { display: block; padding: 1.6rem; text-decoration: none; }
+  .artigos-lista time { font-family: var(--mono); font-size: .74rem; color: #67e8f9; letter-spacing: .06em; }
+  .artigos-lista h2 { font-size: 1.25rem; font-weight: 800; color: #e2e8f0; margin: .5rem 0 .6rem; line-height: 1.35; }
+  .artigos-lista p { font-size: .92rem; line-height: 1.7; color: #8f8fbc; }
+  .artigos-tags { display: block; margin-top: .8rem; font-family: var(--mono); font-size: .72rem; color: #818cf8; }
+  .artigos-lista a:hover h2 { color: #a5b4fc; }
+</style>

@@ -1,0 +1,30 @@
+# Buscadores e assistentes de IA são bem-vindos: o objetivo do site é ser encontrado.
+User-agent: *
+Allow: /
+
+# Robôs de busca das IAs (citados explicitamente para não restar dúvida)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://alexandrecamposia.com.br/sitemap-index.xml
